@@ -20,34 +20,17 @@
 </head>
 <body>
 
-  <!-- Main Immersive Viewport -->
-  <main class="saloon-viewport" role="main">
+  <!-- Full Viewport Page Container -->
+  <div class="page">
 
-    <!-- Atmospheric Saloon Scene Layers -->
-    <div class="saloon-scene" aria-hidden="true"></div>
-    <div class="saloon-ambient-overlay" aria-hidden="true"></div>
-    <div class="saloon-vignette" aria-hidden="true"></div>
+    <!-- TOP PRIMARY AREA: IMAGE VIEW (Blank for now - reserved for future saloon-background.webp) -->
+    <main class="image-view" id="imageView" role="region" aria-label="Saloon Image View"></main>
 
-    <!-- Top Ambient Branding Bar (Strictly Non-Navigational Environment Header) -->
-    <header class="saloon-header-banner">
-      <div class="banner-brand">
-        <div class="brand-badge">
-          <h1 class="brand-title">Super Deluxe Saloon</h1>
-          <p class="brand-sub">EST. 1997 • TRADITIONAL GROOMING</p>
-        </div>
-      </div>
-      <p class="banner-tagline">"Shaves, Shaves &amp; Good Vibes"</p>
-      <div class="banner-badge-right">
-        <span class="live-indicator" aria-hidden="true"></span>
-        <span>ON AIR • 104.2 FM</span>
-      </div>
-    </header>
-
-    <!-- Bottom Vintage Wooden Music Console (Primary Interactive Feature) -->
-    <footer class="music-console-wrapper" aria-label="Vintage Music Console">
+    <!-- BOTTOM PRIMARY AREA: MUSIC VIEW (Complete existing vintage music player console) -->
+    <section class="music-view" id="musicView" role="region" aria-label="Vintage Music Console">
       <div class="console-bezel-top" aria-hidden="true"></div>
       
-      <section class="music-console">
+      <div class="music-console">
         
         <!-- Left Section: Now Playing & Track Details -->
         <div class="console-section-left">
@@ -168,10 +151,10 @@
 
         </div>
 
-      </section>
-    </footer>
+      </div>
+    </section>
 
-  </main>
+  </div>
 
   <!-- Application Entry Point -->
   <script type="module" src="js/app.js"></script>
