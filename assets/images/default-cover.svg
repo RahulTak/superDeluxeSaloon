@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3d1e16"/>
+      <stop offset="50%" stop-color="#24120c"/>
+      <stop offset="100%" stop-color="#120805"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#d4af37" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="300" height="300" fill="url(#bg)" stroke="#7a5525" stroke-width="4"/>
+  <rect width="300" height="300" fill="url(#glow)"/>
+  <rect x="12" y="12" width="276" height="276" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-dasharray="4,4"/>
+  
+  <!-- Singer Silhouette / Vintage Icon -->
+  <circle cx="150" cy="115" r="45" fill="#4a2818" stroke="#d4af37" stroke-width="2"/>
+  <!-- Microphone & musical notes -->
+  <path d="M 145 95 C 145 90 155 90 155 95 L 155 115 C 155 120 145 120 145 115 Z" fill="#d4af37"/>
+  <path d="M 140 108 C 140 125 160 125 160 108" fill="none" stroke="#d4af37" stroke-width="2.5"/>
+  <line x1="150" y1="124" x2="150" y2="136" stroke="#d4af37" stroke-width="3"/>
+  <line x1="140" y1="136" x2="160" y2="136" stroke="#d4af37" stroke-width="3"/>
+
+  <!-- Vintage Typography -->
+  <text x="150" y="195" text-anchor="middle" fill="#f0d590" font-family="'Georgia', serif" font-weight="bold" font-size="16" letter-spacing="2">SUPER DELUXE</text>
+  <text x="150" y="218" text-anchor="middle" fill="#d4af37" font-family="'Courier New', monospace" font-size="12" letter-spacing="1">GOLDEN RETRO HITS</text>
+  <text x="150" y="245" text-anchor="middle" fill="#a88448" font-family="'Georgia', serif" font-style="italic" font-size="11">Stereo Cassette &amp; LP</text>
+  
+  <!-- Bottom Ribbon -->
+  <rect x="25" y="260" width="250" height="20" fill="#1b0b06" stroke="#5a3d1c" stroke-width="1"/>
+  <text x="150" y="274" text-anchor="middle" fill="#d4af37" font-family="'Courier New', monospace" font-size="9" font-weight="bold" letter-spacing="2">C-60 HIGH BIAS CASSETTE</text>
+</svg>

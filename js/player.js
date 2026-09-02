@@ -1,0 +1,313 @@
+/**
+ * SUPER DELUXE SALOON - Dedicated Audio Player Controller
+ * 
+ * Manages native HTML5 audio progressive streaming, playlist tracking,
+ * continuous radio looping, seeking, volume persistence, and state transitions.
+ */
+
+export const PlayerState = {
+  IDLE: "IDLE",
+  LOADING: "LOADING",
+  PLAYING: "PLAYING",
+  PAUSED: "PAUSED",
+  BUFFERING: "BUFFERING",
+  ERROR: "ERROR"
+};
+
+const STORAGE_KEY_VOLUME = "superDeluxeVolume";
+
+export class SaloonAudioPlayer {
+  constructor() {
+    this.audio = new Audio();
+    this.audio.preload = "auto";
+    
+    this.playlist = [];
+    this.currentIndex = 0;
+    this.state = PlayerState.IDLE;
+    this.userHasInteracted = false;
+    this.failedTrackIds = new Set();
+    this.listeners = new Set();
+
+    // Load persisted volume safely
+    this.volume = this.loadPersistedVolume();
+    this.audio.volume = this.volume;
+
+    this.initAudioEvents();
+  }
+
+  /**
+   * Safe retrieval and validation of volume from localStorage.
+   */
+  loadPersistedVolume() {
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY_VOLUME);
+      if (stored !== null) {
+        const val = parseFloat(stored);
+        if (Number.isFinite(val) && val >= 0 && val <= 1) {
+          return val;
+        }
+      }
+    } catch (e) {
+      // Ignore storage access errors in strict environments
+    }
+    return 0.75; // Default warm saloon volume level
+  }
+
+  /**
+   * Safe persistence of volume in localStorage.
+   */
+  savePersistedVolume(val) {
+    try {
+      localStorage.setItem(STORAGE_KEY_VOLUME, val.toString());
+    } catch (e) {
+      // Silently fail if localStorage is restricted
+    }
+  }
+
+  /**
+   * Set up native HTML5 Audio listeners.
+   */
+  initAudioEvents() {
+    this.audio.addEventListener("loadstart", () => {
+      this.setState(PlayerState.LOADING);
+    });
+
+    this.audio.addEventListener("canplay", () => {
+      if (this.state === PlayerState.LOADING) {
+        if (!this.audio.paused) {
+          this.setState(PlayerState.PLAYING);
+        }
+      }
+    });
+
+    this.audio.addEventListener("play", () => {
+      this.setState(PlayerState.PLAYING);
+    });
+
+    this.audio.addEventListener("playing", () => {
+      this.setState(PlayerState.PLAYING);
+    });
+
+    this.audio.addEventListener("pause", () => {
+      if (this.state !== PlayerState.LOADING && this.state !== PlayerState.ERROR) {
+        this.setState(PlayerState.PAUSED);
+      }
+    });
+
+    this.audio.addEventListener("waiting", () => {
+      this.setState(PlayerState.BUFFERING);
+    });
+
+    this.audio.addEventListener("timeupdate", () => {
+      this.notify("timeupdate", {
+        currentTime: this.audio.currentTime,
+        duration: this.audio.duration || 0,
+        progress: this.audio.duration ? (this.audio.currentTime / this.audio.duration) * 100 : 0
+      });
+    });
+
+    this.audio.addEventListener("durationchange", () => {
+      this.notify("durationchange", {
+        duration: this.audio.duration || 0
+      });
+    });
+
+    // Continuous Radio Mode: Loop to next track upon track completion
+    this.audio.addEventListener("ended", () => {
+      console.log("📻 Track ended. Moving to next record in radio loop...");
+      this.next(true);
+    });
+
+    this.audio.addEventListener("error", (e) => {
+      const currentTrack = this.getCurrentTrack();
+      console.warn("⚠️ Audio playback error encountered for track:", currentTrack?.title, e);
+      
+      if (currentTrack) {
+        this.failedTrackIds.add(currentTrack.id);
+      }
+
+      this.setState(PlayerState.ERROR);
+
+      // Gracefully advance to next track if available
+      if (this.playlist.length > 1 && this.failedTrackIds.size < this.playlist.length) {
+        setTimeout(() => {
+          this.next(this.userHasInteracted);
+        }, 1200);
+      } else {
+        this.notify("allFailed", {});
+      }
+    });
+  }
+
+  /**
+   * Set new playlist and load initial track metadata.
+   */
+  setPlaylist(songs) {
+    if (!Array.isArray(songs) || songs.length === 0) return;
+    this.playlist = songs;
+    this.currentIndex = 0;
+    this.failedTrackIds.clear();
+    this.loadCurrentTrack(false);
+  }
+
+  /**
+   * Get the current active song object.
+   */
+  getCurrentTrack() {
+    if (!this.playlist || this.playlist.length === 0) return null;
+    return this.playlist[this.currentIndex] || null;
+  }
+
+  /**
+   * Internal helper to load current track into audio element.
+   * @param {boolean} autoPlay - Whether to trigger play immediately
+   */
+  loadCurrentTrack(autoPlay = false) {
+    const track = this.getCurrentTrack();
+    if (!track) return;
+
+    this.setState(PlayerState.LOADING);
+    this.audio.src = track.audioUrl;
+    this.audio.load();
+
+    this.notify("trackchange", { track, index: this.currentIndex });
+
+    if (autoPlay) {
+      this.play().catch((err) => {
+        console.warn("Autoplay was prevented by browser policy:", err);
+        this.setState(PlayerState.PAUSED);
+      });
+    }
+  }
+
+  /**
+   * Toggle between play and pause.
+   */
+  togglePlay() {
+    if (this.isPlaying()) {
+      this.pause();
+    } else {
+      this.play();
+    }
+  }
+
+  /**
+   * Start playback.
+   */
+  async play() {
+    this.userHasInteracted = true;
+    try {
+      if (!this.audio.src && this.playlist.length > 0) {
+        this.loadCurrentTrack(false);
+      }
+      await this.audio.play();
+      this.setState(PlayerState.PLAYING);
+    } catch (err) {
+      console.warn("Playback error or user gesture required:", err);
+      this.setState(PlayerState.PAUSED);
+      throw err;
+    }
+  }
+
+  /**
+   * Pause playback.
+   */
+  pause() {
+    this.audio.pause();
+    this.setState(PlayerState.PAUSED);
+  }
+
+  /**
+   * Advance to the next track (Infinite continuous radio loop).
+   * @param {boolean} autoPlay 
+   */
+  next(autoPlay = true) {
+    if (this.playlist.length === 0) return;
+    
+    // Increment and wrap around
+    this.currentIndex = (this.currentIndex + 1) % this.playlist.length;
+    this.loadCurrentTrack(autoPlay || this.userHasInteracted);
+  }
+
+  /**
+   * Go to previous track or restart current track if played > 3 seconds.
+   * @param {boolean} autoPlay 
+   */
+  previous(autoPlay = true) {
+    if (this.playlist.length === 0) return;
+
+    if (this.audio.currentTime > 3.0) {
+      this.audio.currentTime = 0;
+      if (autoPlay || this.isPlaying()) {
+        this.play();
+      }
+    } else {
+      this.currentIndex = (this.currentIndex - 1 + this.playlist.length) % this.playlist.length;
+      this.loadCurrentTrack(autoPlay || this.userHasInteracted);
+    }
+  }
+
+  /**
+   * Seek to a percentage (0.0 to 1.0) of track duration.
+   */
+  seek(percentage) {
+    if (!this.audio.duration || !Number.isFinite(this.audio.duration)) return;
+    const clamped = Math.max(0, Math.min(1, percentage));
+    this.audio.currentTime = clamped * this.audio.duration;
+  }
+
+  /**
+   * Set playback volume (0.0 to 1.0).
+   */
+  setVolume(val) {
+    const clamped = Math.max(0, Math.min(1, val));
+    this.volume = clamped;
+    this.audio.volume = clamped;
+    this.savePersistedVolume(clamped);
+    this.notify("volumechange", { volume: clamped });
+  }
+
+  /**
+   * Get current volume.
+   */
+  getVolume() {
+    return this.volume;
+  }
+
+  /**
+   * Check if audio is currently actively playing.
+   */
+  isPlaying() {
+    return this.state === PlayerState.PLAYING && !this.audio.paused;
+  }
+
+  /**
+   * Update state and notify listeners.
+   */
+  setState(newState) {
+    if (this.state === newState) return;
+    this.state = newState;
+    this.notify("statechange", { state: newState });
+  }
+
+  /**
+   * Subscribe to player events.
+   */
+  subscribe(callback) {
+    this.listeners.add(callback);
+    return () => this.listeners.delete(callback);
+  }
+
+  /**
+   * Internal event emitter.
+   */
+  notify(event, data) {
+    this.listeners.forEach((cb) => {
+      try {
+        cb(event, data, this);
+      } catch (e) {
+        console.error("Error in player listener:", e);
+      }
+    });
+  }
+}

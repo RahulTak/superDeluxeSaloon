@@ -1,0 +1,23 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    // Allow public read access to audio tracks in the 'music/' directory
+    match /music/{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Allow public read access to album cover artwork in the 'covers/' directory
+    match /covers/{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Default deny for all other paths
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

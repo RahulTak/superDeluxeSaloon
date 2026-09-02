@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Super Deluxe Saloon</title>
+  <meta name="description" content="Step into an authentic 1990s Indian neighbourhood saloon with warm retro vibes and an interactive vintage vinyl and cassette music console.">
+  <meta name="theme-color" content="#1a0e08">
+
+  <!-- Content Security Policy (Strict Production Configuration) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://*.firebaseio.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://firebasestorage.googleapis.com https://*.googleusercontent.com; media-src 'self' blob: https://firebasestorage.googleapis.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://firebasestorage.googleapis.com;">
+
+  <!-- Google Fonts for Vintage Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;0,900;1,400&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Main Immersive Viewport -->
+  <main class="saloon-viewport" role="main">
+
+    <!-- Atmospheric Saloon Scene Layers -->
+    <div class="saloon-scene" aria-hidden="true"></div>
+    <div class="saloon-ambient-overlay" aria-hidden="true"></div>
+    <div class="saloon-vignette" aria-hidden="true"></div>
+
+    <!-- Top Ambient Branding Bar (Strictly Non-Navigational Environment Header) -->
+    <header class="saloon-header-banner">
+      <div class="banner-brand">
+        <div class="brand-badge">
+          <h1 class="brand-title">Super Deluxe Saloon</h1>
+          <p class="brand-sub">EST. 1997 • TRADITIONAL GROOMING</p>
+        </div>
+      </div>
+      <p class="banner-tagline">"Shaves, Shaves &amp; Good Vibes"</p>
+      <div class="banner-badge-right">
+        <span class="live-indicator" aria-hidden="true"></span>
+        <span>ON AIR • 104.2 FM</span>
+      </div>
+    </header>
+
+    <!-- Bottom Vintage Wooden Music Console (Primary Interactive Feature) -->
+    <footer class="music-console-wrapper" aria-label="Vintage Music Console">
+      <div class="console-bezel-top" aria-hidden="true"></div>
+      
+      <section class="music-console">
+        
+        <!-- Left Section: Now Playing & Track Details -->
+        <div class="console-section-left">
+          <div class="speaker-grille-texture" aria-hidden="true"></div>
+          
+          <div class="album-art-box">
+            <img id="trackCover" class="album-cover-img" src="assets/images/default-cover.svg" alt="Album Cover">
+          </div>
+
+          <div class="track-details">
+            <div class="now-playing-header">
+              <span class="now-playing-label">Now Playing</span>
+              <span id="tunerStatus" class="tuner-badge" aria-live="polite">TUNING...</span>
+              <button id="favoriteBtn" class="favorite-btn" aria-label="Favorite this track" aria-pressed="false">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </button>
+            </div>
+
+            <h2 id="trackTitle" class="track-title">Loading Saloon Radio...</h2>
+            <p id="trackArtist" class="track-artist">Super Deluxe Saloon</p>
+            <p id="trackAlbumYear" class="track-album-year">Stereo LP &amp; Cassette</p>
+
+            <!-- Seek & Progress Track -->
+            <div class="progress-container">
+              <div id="progressBar" class="progress-track" role="progressbar" aria-label="Song progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                <div id="progressFilled" class="progress-fill"></div>
+              </div>
+              <div class="time-display">
+                <span id="currentTime">00:00</span>
+                <span id="durationTime">00:00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Section: Vinyl Turntable & Needle -->
+        <div class="console-section-center" aria-label="Vinyl Turntable">
+          <div class="turntable-housing">
+            
+            <!-- Vinyl Record -->
+            <div id="vinylDisc" class="vinyl-disc" title="Vinyl Record">
+              <div class="vinyl-center-label" aria-hidden="true"></div>
+              <div class="spindle-center" aria-hidden="true"></div>
+            </div>
+
+            <!-- Tonearm / Needle Assembly -->
+            <div id="tonearm" class="tonearm-assembly" aria-hidden="true">
+              <div class="tonearm-base"></div>
+              <div class="tonearm-rod">
+                <div class="needle-cartridge"></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Right Section: Volume Rotary Knob, Transport Controls & Cassette Deck -->
+        <div class="console-section-right">
+          
+          <!-- Rotary Brass Volume Control -->
+          <div class="volume-unit">
+            <span class="volume-label">Volume</span>
+            <div id="volumeKnob" class="knob-container" role="slider" aria-label="Volume Control" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75" tabindex="0">
+              <div class="rotary-knob">
+                <div class="knob-indicator-notch"></div>
+              </div>
+            </div>
+            <div class="volume-scale-text" aria-hidden="true">
+              <span>MIN</span>
+              <span>MAX</span>
+            </div>
+            <label for="volumeSlider" class="sr-only">Volume Slider</label>
+            <input type="range" id="volumeSlider" class="sr-only" min="0" max="1" step="0.01" value="0.75">
+          </div>
+
+          <!-- Transport Hardware Buttons -->
+          <div class="transport-controls">
+            <!-- Previous Track -->
+            <button id="prevBtn" class="vintage-btn track-btn" aria-label="Previous Track" title="Previous Track (Left Arrow)">
+              <svg viewBox="0 0 24 24">
+                <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+              </svg>
+            </button>
+
+            <!-- Play / Pause Master Switch -->
+            <button id="playPauseBtn" class="vintage-btn play-pause-btn" aria-label="Play music" title="Play / Pause (Spacebar)">
+              <svg class="icon-play" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" style="display: none;">
+                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+              </svg>
+            </button>
+
+            <!-- Next Track -->
+            <button id="nextBtn" class="vintage-btn track-btn" aria-label="Next Track" title="Next Track (Right Arrow)">
+              <svg viewBox="0 0 24 24">
+                <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Dual Reel Cassette Deck -->
+          <div class="cassette-deck" aria-label="Cassette Deck">
+            <div class="cassette-window">
+              <div id="cassetteLeft" class="cassette-reel">
+                <div class="reel-teeth"></div>
+              </div>
+              <div class="cassette-tape-bridge" aria-hidden="true"></div>
+              <div id="cassetteRight" class="cassette-reel">
+                <div class="reel-teeth"></div>
+              </div>
+            </div>
+            <div class="cassette-label">SUPER DELUXE MIX</div>
+          </div>
+
+        </div>
+
+      </section>
+    </footer>
+
+  </main>
+
+  <!-- Application Entry Point -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
