@@ -14,7 +14,7 @@ const FALLBACK_PLAYLIST = [
     artist: "Pankaj Udhas",
     album: "Naam",
     year: 1986,
-    audioUrl: "assets/audio/chitthi-aayi-hai.wav",
+    audioUrl: "assets/audio/Chitthi Aai Hai.mp3",
     coverUrl: "assets/images/default-cover.svg",
     order: 1,
     enabled: true
