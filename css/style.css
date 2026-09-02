@@ -20,8 +20,7 @@
   --font-serif: "Playfair Display", "Cinzel", "Georgia", "Times New Roman", serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "Courier Prime", "Courier New", monospace;
-  --transition-smooth: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
-  --music-console-height: clamp(210px, 27vh, 300px);
+  --music-console-height: clamp(150, 22vh, 200);
 }
 
 *, *::before, *::after {
@@ -87,35 +86,44 @@ html, body {
   z-index: 20;
   overflow: hidden;
 
-  background: linear-gradient(
-    180deg,
-    #3d2417 0%,
-    #28160c 15%,
-    #180c06 100%
-  );
+  /* Authentic Old Wood Cabinet Panel (Matching Reference Image) */
+  background-color: #1a0e07;
+  background-image: 
+    /* Warm ambient center glow and subtle low-light vignette */
+    radial-gradient(ellipse at 50% 30%, rgba(135, 82, 42, 0.12) 0%, rgba(10, 5, 2, 0.55) 90%),
+    /* Authentic aged wood texture from reference with natural grain and wear */
+    url('../assets/images/wood-cabinet-panel.jpg');
+  background-repeat: repeat-x;
+  background-position: center center;
+  background-size: auto 100%;
 
-  border-top: 5px solid #543320;
+  /* Dark outer wood frame & antique cabinet bevel */
+  border-top: 4px solid #4a2d1a;
 
   box-shadow:
-    0 -12px 35px rgba(0, 0, 0, 0.9),
-    inset 0 2px 1px rgba(255, 230, 180, 0.2);
+    0 -10px 30px rgba(0, 0, 0, 0.95),
+    inset 0 1.5px 0 rgba(235, 195, 120, 0.35),
+    inset 0 8px 22px rgba(0, 0, 0, 0.75),
+    inset 0 -6px 14px rgba(0, 0, 0, 0.9);
 }
 
 .console-bezel-top {
-  height: 6px;
-  background: linear-gradient(90deg, #6c4728 0%, #b88d4c 25%, #f5db99 50%, #b88d4c 75%, #6c4728 100%);
-  opacity: 0.85;
+  height: 5px;
+  background: linear-gradient(90deg, #381f10 0%, #7d5225 20%, #d4af65 50%, #7d5225 80%, #381f10 100%);
+  opacity: 0.92;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
 }
 
 .music-console {
   display: grid;
   grid-template-columns: 1.15fr 1fr 1.35fr;
   align-items: center;
-  padding: 10px 28px 14px 28px;
-  gap: 20px;
+  padding: 8px 24px 10px 24px;
+  gap: 16px;
   max-width: 1600px;
   margin: 0 auto;
-  height: calc(100% - 6px);
+  height: calc(100% - 5px);
+  position: relative;
 }
 
 /* ==========================================================================
@@ -125,14 +133,16 @@ html, body {
 .console-section-left {
   display: flex;
   align-items: center;
-  gap: 16px;
-  background: linear-gradient(145deg, #180c07 0%, #110704 100%);
-  padding: 14px 18px;
+  gap: 14px;
+  background: linear-gradient(145deg, #140905 0%, #0c0503 100%);
+  padding: 10px 14px;
   border-radius: 8px;
   border: 2px solid #4a301c;
-  box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.8), 0 2px 5px rgba(0, 0, 0, 0.4);
+  box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.85), 0 2px 5px rgba(0, 0, 0, 0.4);
   position: relative;
   overflow: hidden;
+  position: relative;
+  left: -120px;
 }
 
 .speaker-grille-texture {
@@ -146,8 +156,8 @@ html, body {
 
 .album-art-box {
   position: relative;
-  width: 76px;
-  height: 76px;
+  width: 62px;
+  height: 62px;
   flex-shrink: 0;
   border-radius: 6px;
   overflow: hidden;
@@ -317,8 +327,8 @@ html, body {
 
 .turntable-housing {
   position: relative;
-  width: 190px;
-  height: 190px;
+  width: 154px;
+  height: 154px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -331,8 +341,8 @@ html, body {
 /* Realistic Grooved Vinyl Record */
 .vinyl-disc {
   position: relative;
-  width: 172px;
-  height: 172px;
+  width: 138px;
+  height: 138px;
   border-radius: 50%;
   background: 
     radial-gradient(circle at center, transparent 32%, rgba(255,255,255,0.06) 33%, transparent 35%),
@@ -351,8 +361,8 @@ html, body {
 
 /* Vinyl Label in Center */
 .vinyl-center-label {
-  width: 72px;
-  height: 72px;
+  width: 58px;
+  height: 58px;
   border-radius: 50%;
   background-image: url('../assets/images/vinyl-label.svg');
   background-size: cover;
@@ -364,8 +374,8 @@ html, body {
 /* Turntable Spindle Pin */
 .spindle-center {
   position: absolute;
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   background: radial-gradient(circle, #e6c575 0%, #8c6a28 70%, #302008 100%);
   border-radius: 50%;
   box-shadow: 0 1px 3px rgba(0,0,0,0.9);
@@ -385,10 +395,10 @@ html, body {
 /* Tonearm & Needle Assembly */
 .tonearm-assembly {
   position: absolute;
-  right: -8px;
-  top: 6px;
-  width: 90px;
-  height: 140px;
+  right: -5px;
+  top: 4px;
+  width: 75px;
+  height: 112px;
   pointer-events: none;
   z-index: 10;
 }
@@ -396,9 +406,9 @@ html, body {
 .tonearm-base {
   position: absolute;
   right: 6px;
-  top: 10px;
-  width: 24px;
-  height: 24px;
+  top: 8px;
+  width: 20px;
+  height: 20px;
   background: radial-gradient(circle, #f0d58a 0%, #a47b2c 70%, #3a280b 100%);
   border-radius: 50%;
   border: 1.5px solid #4a3312;
@@ -407,10 +417,10 @@ html, body {
 
 .tonearm-rod {
   position: absolute;
-  right: 16px;
-  top: 20px;
-  width: 4px;
-  height: 105px;
+  right: 14px;
+  top: 16px;
+  width: 3.5px;
+  height: 84px;
   background: linear-gradient(90deg, #d8d8d8 0%, #ffffff 40%, #8a8a8a 100%);
   transform-origin: top center;
   transform: rotate(-12deg);
@@ -421,10 +431,10 @@ html, body {
 
 .needle-cartridge {
   position: absolute;
-  bottom: -4px;
-  left: -4px;
-  width: 12px;
-  height: 16px;
+  bottom: -3px;
+  left: -3px;
+  width: 10px;
+  height: 14px;
   background: linear-gradient(135deg, #333 0%, #111 100%);
   border: 1px solid #d4af37;
   border-radius: 2px;
@@ -444,7 +454,9 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 20px;
+  gap: 14px;
+  position: relative;
+  left: -40px;
 }
 
 /* Rotary Volume Unit */
@@ -452,12 +464,12 @@ html, body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
 }
 
 .volume-label {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 2px;
   color: var(--color-brass);
@@ -466,8 +478,8 @@ html, body {
 
 .knob-container {
   position: relative;
-  width: 54px;
-  height: 54px;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -479,8 +491,8 @@ html, body {
 }
 
 .rotary-knob {
-  width: 46px;
-  height: 46px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #4a4a4a 0%, #202020 60%, #0d0d0d 100%);
   border: 2px solid #b38b3c;
@@ -492,22 +504,22 @@ html, body {
 
 .knob-indicator-notch {
   position: absolute;
-  top: 4px;
+  top: 3px;
   left: 50%;
   transform: translateX(-50%);
-  width: 3px;
-  height: 9px;
+  width: 2.5px;
+  height: 7px;
   background: #fdf2c4;
-  border-radius: 1.5px;
+  border-radius: 1px;
   box-shadow: 0 0 4px rgba(255, 230, 150, 0.9);
 }
 
 .volume-scale-text {
   display: flex;
   justify-content: space-between;
-  width: 54px;
+  width: 44px;
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.54rem;
   color: var(--color-text-dim);
   font-weight: bold;
 }
@@ -516,7 +528,7 @@ html, body {
 .transport-controls {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
 .vintage-btn {
@@ -544,28 +556,28 @@ html, body {
 }
 
 .track-btn {
-  width: 44px;
-  height: 44px;
+  width: 38px;
+  height: 38px;
 }
 
 .track-btn svg {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   fill: var(--color-text-cream);
 }
 
 /* Large Glowing Master Play/Pause Button */
 .play-pause-btn {
-  width: 58px;
-  height: 58px;
+  width: 48px;
+  height: 48px;
   background: radial-gradient(circle at 35% 35%, #3d1411 0%, #200705 70%, #0f0201 100%);
   border: 3px solid var(--color-brass);
   box-shadow: 0 6px 16px rgba(0,0,0,0.9), 0 0 15px rgba(212, 175, 55, 0.4);
 }
 
 .play-pause-btn svg {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   fill: var(--color-brass-light);
   filter: drop-shadow(0 0 4px rgba(255, 235, 170, 0.8));
 }
@@ -577,37 +589,38 @@ html, body {
 
 /* Vintage Cassette Deck */
 .cassette-deck {
-  width: 130px;
-  height: 80px;
+  width: 114px;
+  height: 68px;
   background: linear-gradient(180deg, #180d07 0%, #0d0603 100%);
   border: 2px solid #4a2f1a;
   border-radius: 6px;
-  padding: 6px;
+  padding: 5px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   box-shadow: inset 0 2px 8px rgba(0,0,0,0.9), 0 3px 6px rgba(0,0,0,0.5);
   position: relative;
+  left: 200px;
 }
 
 .cassette-window {
   width: 100%;
-  height: 48px;
+  height: 40px;
   background: rgba(10, 5, 2, 0.9);
   border: 1.5px solid #331e10;
   border-radius: 4px;
   display: flex;
   align-items: center;
   justify-content: space-around;
-  padding: 0 10px;
+  padding: 0 8px;
   position: relative;
   overflow: hidden;
 }
 
 /* Tape Spool Reels */
 .cassette-reel {
-  width: 30px;
-  height: 30px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   background: radial-gradient(circle, #f0f0f0 0%, #cccccc 40%, #777777 100%);
   border: 2px solid #444;
@@ -622,8 +635,8 @@ html, body {
 .cassette-reel::before {
   content: "";
   position: absolute;
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   background: #111;
   border-radius: 50%;
 }
@@ -633,7 +646,7 @@ html, body {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  border: 3px dashed #333;
+  border: 2.5px dashed #333;
 }
 
 .cassette-reel.spinning {
@@ -647,10 +660,10 @@ html, body {
 
 .cassette-tape-bridge {
   position: absolute;
-  height: 6px;
+  height: 5px;
   background: #3d2314;
-  left: 36px;
-  right: 36px;
+  left: 30px;
+  right: 30px;
   top: 50%;
   transform: translateY(-50%);
   border-radius: 1px;
@@ -658,7 +671,7 @@ html, body {
 
 .cassette-label {
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.52rem;
   color: var(--color-brass);
   text-align: center;
   letter-spacing: 1px;
@@ -684,11 +697,15 @@ html, body {
    ========================================================================== */
 
 @media (max-width: 1080px) {
+  :root {
+    --music-console-height: clamp(190px, 26vh, 260px);
+  }
+
   .music-console {
     grid-template-columns: 1fr 1fr;
     grid-template-rows: auto auto;
-    padding: 12px 18px;
-    gap: 14px;
+    padding: 8px 16px;
+    gap: 10px;
   }
 
   .console-section-left {
@@ -705,6 +722,10 @@ html, body {
 }
 
 @media (max-width: 720px) {
+  :root {
+    --music-console-height: clamp(170px, 28vh, 220px);
+  }
+
   .image-view {
     background-position: center 20%;
   }
@@ -712,38 +733,39 @@ html, body {
   .music-console {
     display: flex;
     flex-direction: column;
-    padding: 10px 14px 14px 14px;
-    gap: 10px;
+    justify-content: space-evenly;
+    padding: 6px 12px;
+    gap: 6px;
   }
 
   .console-section-left {
     width: 100%;
-    padding: 10px 12px;
-    gap: 12px;
+    padding: 6px 10px;
+    gap: 10px;
   }
 
   .album-art-box {
-    width: 58px;
-    height: 58px;
+    width: 48px;
+    height: 48px;
   }
 
   .track-title {
-    font-size: 1rem;
+    font-size: 0.92rem;
   }
 
   .turntable-housing {
-    width: 130px;
-    height: 130px;
+    width: 110px;
+    height: 110px;
   }
 
   .vinyl-disc {
-    width: 118px;
-    height: 118px;
+    width: 98px;
+    height: 98px;
   }
 
   .vinyl-center-label {
-    width: 50px;
-    height: 50px;
+    width: 42px;
+    height: 42px;
   }
 
   .tonearm-assembly {
