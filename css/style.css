@@ -44,28 +44,28 @@ html, body {
 }
 
 /* ==========================================================================
-   PAGE CONTAINER (VERTICAL FLEX LAYOUT)
+   PAGE CONTAINER (FULL VIEWPORT)
    ========================================================================== */
 
 .page {
   height: 100vh;
   height: 100dvh;
   width: 100vw;
-  display: flex;
-  flex-direction: column;
+  position: relative;
   overflow: hidden;
   background-color: #0b0705;
 }
 
 /* ==========================================================================
-   TOP PRIMARY AREA: IMAGE VIEW (BLANK FOR NOW / FUTURE SALOON IMAGE)
+   FULL-SCREEN BACKGROUND LAYER: IMAGE VIEW
    ========================================================================== */
 
 .image-view {
-  flex: 1 1 auto;
-  min-height: 0;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  position: relative;
+  height: 100%;
+  z-index: 1;
   overflow: hidden;
 
   background-color: #0b0705;
@@ -76,13 +76,16 @@ html, body {
 }
 
 /* ==========================================================================
-   BOTTOM PRIMARY AREA: MUSIC VIEW (VINTAGE WOODEN CONSOLE PANEL)
+   BOTTOM OVERLAY: MUSIC VIEW (VINTAGE WOODEN CONSOLE PANEL)
    ========================================================================== */
 
 .music-view {
-  flex: 0 0 var(--music-console-height);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
   width: 100%;
-  position: relative;
+  height: var(--music-console-height);
   z-index: 20;
   overflow: hidden;
 
@@ -142,6 +145,7 @@ html, body {
   position: relative;
   overflow: hidden;
   max-width: 100%;
+  left: -120px;
 }
 
 .speaker-grille-texture {
@@ -798,13 +802,14 @@ html, body {
   }
 
   .image-view {
-    background-position: center 25%;
-    flex: 1 1 auto;
-    min-height: 0;
+    background-image: url('../assets/images/mobile-saloon-background.webp');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
   }
 
   .music-view {
-    flex: 0 0 var(--music-console-height);
+    height: var(--music-console-height);
     overflow-y: auto;
     overflow-x: hidden;
   }
@@ -825,6 +830,7 @@ html, body {
     gap: 10px;
     border-radius: 6px;
     flex-shrink: 0;
+    left: 0px;
   }
 
   .album-art-box {
@@ -1146,3 +1152,4 @@ html, body {
     transition: none !important;
   }
 }
+
