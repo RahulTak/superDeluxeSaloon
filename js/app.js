@@ -47,12 +47,27 @@ document.addEventListener("DOMContentLoaded", async () => {
     return `${mins.toString().padStart(2, "0")}:${secs.toString().padStart(2, "0")}`;
   }
 
+  const DEFAULT_COVER = "assets/images/default-cover.svg";
+
+  // Ensure graceful fallback to default cover on load failure
+  if (trackCover) {
+    trackCover.onerror = () => {
+      if (trackCover.getAttribute("src") !== DEFAULT_COVER) {
+        trackCover.src = DEFAULT_COVER;
+      }
+    };
+  }
+
   // Update UI with Track Metadata safely
   function updateTrackInfo(track) {
     if (!track) {
       trackTitle.textContent = "Vintage Saloon Radio";
       trackArtist.textContent = "Super Deluxe Master Tape";
       if (trackAlbumYear) trackAlbumYear.textContent = "Est. 1997";
+      if (trackCover) {
+        trackCover.src = DEFAULT_COVER;
+        trackCover.alt = "Album Cover";
+      }
       return;
     }
 
@@ -66,8 +81,9 @@ document.addEventListener("DOMContentLoaded", async () => {
       trackAlbumYear.textContent = extra.length > 0 ? extra.join(" • ") : "Deluxe Stereo Mix";
     }
 
-    if (track.coverUrl) {
-      trackCover.src = track.coverUrl;
+    const cover = (track.coverUrl && track.coverUrl.trim() !== "") ? track.coverUrl.trim() : DEFAULT_COVER;
+    if (trackCover) {
+      trackCover.src = cover;
       trackCover.alt = `${track.title || 'Track'} album artwork`;
     }
   }
