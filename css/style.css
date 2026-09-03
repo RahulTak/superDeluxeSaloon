@@ -361,8 +361,8 @@ html, body {
 
 /* Vinyl Label in Center */
 .vinyl-center-label {
-  width: 58px;
-  height: 58px;
+  width: 130px;
+  height: 130px;
   border-radius: 50%;
   background-image: url('../assets/images/vinyl-label.svg');
   background-size: cover;
@@ -447,29 +447,29 @@ html, body {
 }
 
 /* ==========================================================================
-   RIGHT SECTION: CONTROLS, VOLUME KNOB & CASSETTE DECK
+   RIGHT SECTION: CONTROLS, VOLUME KNOB & CASSETTE DECK (~30% LARGER)
    ========================================================================== */
 
 .console-section-right {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 14px;
+  gap: 18px;
   position: relative;
-  left: -40px;
+  left: 10px;
 }
 
-/* Rotary Volume Unit */
+/* Rotary Volume Unit (~30% Larger) */
 .volume-unit {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
 }
 
 .volume-label {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 2px;
   color: var(--color-brass);
@@ -478,8 +478,8 @@ html, body {
 
 .knob-container {
   position: relative;
-  width: 44px;
-  height: 44px;
+  width: 56px;
+  height: 56px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -491,12 +491,12 @@ html, body {
 }
 
 .rotary-knob {
-  width: 38px;
-  height: 38px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #4a4a4a 0%, #202020 60%, #0d0d0d 100%);
-  border: 2px solid #b38b3c;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.8), inset 0 2px 4px rgba(255,255,255,0.2);
+  border: 2.5px solid #b38b3c;
+  box-shadow: 0 5px 12px rgba(0,0,0,0.85), inset 0 2px 4px rgba(255,255,255,0.25);
   position: relative;
   transform: rotate(0deg);
   transition: transform 0.05s ease-out;
@@ -504,31 +504,31 @@ html, body {
 
 .knob-indicator-notch {
   position: absolute;
-  top: 3px;
+  top: 4px;
   left: 50%;
   transform: translateX(-50%);
-  width: 2.5px;
-  height: 7px;
+  width: 3px;
+  height: 9px;
   background: #fdf2c4;
-  border-radius: 1px;
+  border-radius: 1.5px;
   box-shadow: 0 0 4px rgba(255, 230, 150, 0.9);
 }
 
 .volume-scale-text {
   display: flex;
   justify-content: space-between;
-  width: 44px;
+  width: 56px;
   font-family: var(--font-mono);
-  font-size: 0.54rem;
+  font-size: 0.65rem;
   color: var(--color-text-dim);
   font-weight: bold;
 }
 
-/* Audio Hardware Transport Buttons */
+/* Audio Hardware Transport Buttons (~30% Larger) */
 .transport-controls {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .vintage-btn {
@@ -541,13 +541,13 @@ html, body {
   justify-content: center;
   border-radius: 50%;
   transition: var(--transition-smooth);
-  box-shadow: 0 4px 8px rgba(0,0,0,0.7), inset 0 1px 1px rgba(255,255,255,0.2);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.75), inset 0 1px 1px rgba(255,255,255,0.2);
 }
 
 .vintage-btn:hover {
   border-color: var(--color-brass-light);
   transform: translateY(-2px);
-  box-shadow: 0 6px 12px rgba(0,0,0,0.8), 0 0 10px var(--color-brass-glow);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.85), 0 0 12px var(--color-brass-glow);
 }
 
 .vintage-btn:active {
@@ -556,71 +556,71 @@ html, body {
 }
 
 .track-btn {
-  width: 38px;
-  height: 38px;
+  width: 48px;
+  height: 48px;
 }
 
 .track-btn svg {
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
   fill: var(--color-text-cream);
 }
 
-/* Large Glowing Master Play/Pause Button */
+/* Large Glowing Master Play/Pause Button (~30% Larger) */
 .play-pause-btn {
-  width: 48px;
-  height: 48px;
+  width: 62px;
+  height: 62px;
   background: radial-gradient(circle at 35% 35%, #3d1411 0%, #200705 70%, #0f0201 100%);
-  border: 3px solid var(--color-brass);
-  box-shadow: 0 6px 16px rgba(0,0,0,0.9), 0 0 15px rgba(212, 175, 55, 0.4);
+  border: 3.5px solid var(--color-brass);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.9), 0 0 18px rgba(212, 175, 55, 0.45);
 }
 
 .play-pause-btn svg {
-  width: 20px;
-  height: 20px;
+  width: 26px;
+  height: 26px;
   fill: var(--color-brass-light);
-  filter: drop-shadow(0 0 4px rgba(255, 235, 170, 0.8));
+  filter: drop-shadow(0 0 5px rgba(255, 235, 170, 0.85));
 }
 
 .play-pause-btn.is-playing {
   border-color: #ffd700;
-  box-shadow: 0 6px 16px rgba(0,0,0,0.9), 0 0 22px rgba(255, 215, 0, 0.65);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.9), 0 0 24px rgba(255, 215, 0, 0.7);
 }
 
-/* Vintage Cassette Deck */
+/* Vintage Cassette Deck (~30% Larger) */
 .cassette-deck {
-  width: 114px;
-  height: 68px;
+  width: 144px;
+  height: 84px;
   background: linear-gradient(180deg, #180d07 0%, #0d0603 100%);
   border: 2px solid #4a2f1a;
   border-radius: 6px;
-  padding: 5px;
+  padding: 6px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   box-shadow: inset 0 2px 8px rgba(0,0,0,0.9), 0 3px 6px rgba(0,0,0,0.5);
   position: relative;
-  left: 200px;
+  left: 150px;
 }
 
 .cassette-window {
   width: 100%;
-  height: 40px;
+  height: 50px;
   background: rgba(10, 5, 2, 0.9);
   border: 1.5px solid #331e10;
   border-radius: 4px;
   display: flex;
   align-items: center;
   justify-content: space-around;
-  padding: 0 8px;
+  padding: 0 10px;
   position: relative;
   overflow: hidden;
 }
 
 /* Tape Spool Reels */
 .cassette-reel {
-  width: 24px;
-  height: 24px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   background: radial-gradient(circle, #f0f0f0 0%, #cccccc 40%, #777777 100%);
   border: 2px solid #444;
@@ -635,8 +635,8 @@ html, body {
 .cassette-reel::before {
   content: "";
   position: absolute;
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   background: #111;
   border-radius: 50%;
 }
@@ -646,7 +646,7 @@ html, body {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  border: 2.5px dashed #333;
+  border: 3px dashed #333;
 }
 
 .cassette-reel.spinning {
@@ -660,10 +660,10 @@ html, body {
 
 .cassette-tape-bridge {
   position: absolute;
-  height: 5px;
+  height: 6px;
   background: #3d2314;
-  left: 30px;
-  right: 30px;
+  left: 36px;
+  right: 36px;
   top: 50%;
   transform: translateY(-50%);
   border-radius: 1px;
@@ -671,10 +671,10 @@ html, body {
 
 .cassette-label {
   font-family: var(--font-mono);
-  font-size: 0.52rem;
+  font-size: 0.62rem;
   color: var(--color-brass);
   text-align: center;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
   font-weight: 700;
   text-transform: uppercase;
 }
