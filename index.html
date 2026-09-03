@@ -10,21 +10,34 @@
   <!-- Content Security Policy (Strict Production Configuration) -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://*.firebaseio.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://firebasestorage.googleapis.com https://*.googleusercontent.com; media-src 'self' blob: https://firebasestorage.googleapis.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://firebasestorage.googleapis.com;">
 
-  <!-- Google Fonts for Vintage Typography -->
+  <!-- Preload Critical LCP Background Image based on Device Viewport -->
+  <link rel="preload" as="image" href="assets/images/mobile-saloon-background.webp" media="(max-width: 767px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/images/saloon-background.webp" media="(min-width: 768px)" fetchpriority="high">
+
+  <!-- Optimized Google Fonts Delivery (Non-render-blocking with display=swap) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;0,900;1,400&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Inter:wght@400;600&family=Playfair+Display:wght@700&display=swap">
+  </noscript>
 
-  <!-- Stylesheet -->
-  <link rel="stylesheet" href="css/style.css">
+  <!-- Stylesheet (Production Minified) -->
+  <link rel="stylesheet" href="css/style.min.css">
 </head>
 <body>
 
   <!-- Full Viewport Page Container -->
   <div class="page">
 
-    <!-- TOP PRIMARY AREA: IMAGE VIEW (Blank for now - reserved for future saloon-background.webp) -->
-    <main class="image-view" id="imageView" role="region" aria-label="Saloon Image View"></main>
+    <!-- TOP PRIMARY AREA: FULL-SCREEN HERO BACKGROUND LAYER -->
+    <main class="image-view" id="imageView" role="region" aria-label="Saloon Image View">
+      <picture class="saloon-hero-picture">
+        <source media="(max-width: 767px)" srcset="assets/images/mobile-saloon-background.webp">
+        <img class="saloon-hero-img" src="assets/images/saloon-background.webp" alt="Super Deluxe Saloon" fetchpriority="high" decoding="async">
+      </picture>
+    </main>
 
     <!-- BOTTOM PRIMARY AREA: MUSIC VIEW (Complete existing vintage music player console) -->
     <section class="music-view" id="musicView" role="region" aria-label="Vintage Music Console">

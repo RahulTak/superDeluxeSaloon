@@ -19,7 +19,7 @@ const STORAGE_KEY_VOLUME = "superDeluxeVolume";
 export class SaloonAudioPlayer {
   constructor() {
     this.audio = new Audio();
-    this.audio.preload = "auto";
+    this.audio.preload = "none";
     
     this.playlist = [];
     this.currentIndex = 0;
@@ -168,9 +168,11 @@ export class SaloonAudioPlayer {
     const track = this.getCurrentTrack();
     if (!track) return;
 
-    this.setState(PlayerState.LOADING);
+    this.audio.preload = autoPlay ? "auto" : "none";
     this.audio.src = track.audioUrl;
-    this.audio.load();
+    if (autoPlay) {
+      this.audio.load();
+    }
 
     this.notify("trackchange", { track, index: this.currentIndex });
 
@@ -179,6 +181,8 @@ export class SaloonAudioPlayer {
         console.warn("Autoplay was prevented by browser policy:", err);
         this.setState(PlayerState.PAUSED);
       });
+    } else {
+      this.setState(PlayerState.IDLE);
     }
   }
 
@@ -198,10 +202,15 @@ export class SaloonAudioPlayer {
    */
   async play() {
     this.userHasInteracted = true;
+    const track = this.getCurrentTrack();
+    if (!track) return;
+
+    if (!this.audio.src || this.audio.src === "" || this.audio.src === window.location.href) {
+      this.audio.src = track.audioUrl;
+    }
+    this.audio.preload = "auto";
+    this.setState(PlayerState.LOADING);
     try {
-      if (!this.audio.src && this.playlist.length > 0) {
-        this.loadCurrentTrack(false);
-      }
       await this.audio.play();
       this.setState(PlayerState.PLAYING);
     } catch (err) {

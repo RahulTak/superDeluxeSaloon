@@ -301,6 +301,7 @@ const FALLBACK_PLAYLIST = [
 let firebaseApp = null;
 let firestoreDb = null;
 let storageInstance = null;
+let cachedPlaylist = null;
 
 /**
  * Initialize Firebase dynamically if valid credentials exist.
@@ -353,10 +354,15 @@ function sanitizeString(val, fallback = "") {
  * @returns {Promise<Array<Object>>} Normalized song list
  */
 export async function getPlaylist() {
+  if (cachedPlaylist && cachedPlaylist.length > 0) {
+    return cachedPlaylist;
+  }
+
   try {
     const fb = await initFirebase();
     if (!fb) {
-      return [...FALLBACK_PLAYLIST].sort((a, b) => a.order - b.order);
+      cachedPlaylist = [...FALLBACK_PLAYLIST].sort((a, b) => a.order - b.order);
+      return cachedPlaylist;
     }
 
     const { db, storage, firestoreFns, storageFns } = fb;
@@ -436,12 +442,15 @@ export async function getPlaylist() {
 
     if (validSongs.length === 0) {
       console.warn("ℹ️ No valid playable audio files found in Firestore playlist. Falling back to default playlist.");
-      return FALLBACK_PLAYLIST;
+      cachedPlaylist = [...FALLBACK_PLAYLIST].sort((a, b) => a.order - b.order);
+      return cachedPlaylist;
     }
 
+    cachedPlaylist = validSongs;
     return validSongs;
   } catch (error) {
     console.error("❌ Failed to fetch playlist from Firebase Firestore:", error);
-    return FALLBACK_PLAYLIST;
+    cachedPlaylist = [...FALLBACK_PLAYLIST].sort((a, b) => a.order - b.order);
+    return cachedPlaylist;
   }
 }
