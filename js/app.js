@@ -49,10 +49,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   const DEFAULT_COVER = "assets/images/default-cover.svg";
 
-  // Ensure graceful fallback to default cover on load failure
+  // Ensure graceful fallback to default cover on image load failure
   if (trackCover) {
     trackCover.onerror = () => {
-      if (trackCover.getAttribute("src") !== DEFAULT_COVER) {
+      if (!trackCover.src.endsWith(DEFAULT_COVER)) {
         trackCover.src = DEFAULT_COVER;
       }
     };
@@ -81,9 +81,14 @@ document.addEventListener("DOMContentLoaded", async () => {
       trackAlbumYear.textContent = extra.length > 0 ? extra.join(" • ") : "Deluxe Stereo Mix";
     }
 
-    const cover = (track.coverUrl && track.coverUrl.trim() !== "") ? track.coverUrl.trim() : DEFAULT_COVER;
+    // Determine cover URL: if null, undefined, empty string, or whitespace, strictly fallback to DEFAULT_COVER
+    let coverSrc = DEFAULT_COVER;
+    if (track.coverUrl && typeof track.coverUrl === "string" && track.coverUrl.trim().length > 0) {
+      coverSrc = track.coverUrl.trim();
+    }
+
     if (trackCover) {
-      trackCover.src = cover;
+      trackCover.src = coverSrc;
       trackCover.alt = `${track.title || 'Track'} album artwork`;
     }
   }

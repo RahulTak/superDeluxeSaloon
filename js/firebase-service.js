@@ -16,7 +16,7 @@ const FALLBACK_PLAYLIST = [
     "year": 1996,
     "audioUrl": "assets/audio/Aaye Ho Meri Zindagi Mein Male (Raja Hindustani).mp3",
     "coverUrl": "assets/images/covers/aaye-ho-meri-zindagi-mein.jpg",
-    "order": 1,
+    "order": 10,
     "enabled": true,
     "duration": 363.024
   },
@@ -28,7 +28,7 @@ const FALLBACK_PLAYLIST = [
     "year": 1988,
     "audioUrl": "assets/audio/Ae Mere Humsafar (Qayamat Se Qayamat Tak).mp3",
     "coverUrl": "assets/images/covers/ae-mere-humsafar.jpg",
-    "order": 2,
+    "order": 17,
     "enabled": true,
     "duration": 355.918
   },
@@ -40,7 +40,7 @@ const FALLBACK_PLAYLIST = [
     "year": 1998,
     "audioUrl": "assets/audio/Chaiyya Chaiyya (Dil Se).mp3",
     "coverUrl": "assets/images/covers/chaiyya-chaiyya.jpg",
-    "order": 3,
+    "order": 4,
     "enabled": true,
     "duration": 406.909
   },
@@ -52,7 +52,7 @@ const FALLBACK_PLAYLIST = [
     "year": 1986,
     "audioUrl": "assets/audio/Chitthi Aai Hai.mp3",
     "coverUrl": "assets/images/covers/chitthi-aayi-hai.jpg",
-    "order": 4,
+    "order": 5,
     "enabled": true,
     "duration": 434.495
   },
@@ -64,7 +64,7 @@ const FALLBACK_PLAYLIST = [
     "year": 1993,
     "audioUrl": "assets/audio/Choli Ke Peeche (Khal Nayak).mp3",
     "coverUrl": "assets/images/covers/choli-ke-peeche.jpg",
-    "order": 5,
+    "order": 6,
     "enabled": true,
     "duration": 519.419
   },
@@ -76,7 +76,7 @@ const FALLBACK_PLAYLIST = [
     "year": 1994,
     "audioUrl": "assets/audio/Chura Ke Dil Mera (Main Khiladi Tu Anari).mp3",
     "coverUrl": "assets/images/covers/chura-ke-dil-mera.jpg",
-    "order": 6,
+    "order": 7,
     "enabled": true,
     "duration": 474.776
   },
@@ -88,7 +88,7 @@ const FALLBACK_PLAYLIST = [
     "year": 1991,
     "audioUrl": "assets/audio/Dheere Dheere Pyar Ko (Phool aur Kaante).mp3",
     "coverUrl": "assets/images/covers/dheere-dheere-pyar-ko-badhana-hai.jpg",
-    "order": 7,
+    "order": 14,
     "enabled": true,
     "duration": 328.699
   },
@@ -124,7 +124,7 @@ const FALLBACK_PLAYLIST = [
     "year": 1987,
     "audioUrl": "assets/audio/Hawa Hawa (Hasan Jehangir).mp3",
     "coverUrl": "",
-    "order": 10,
+    "order": 1,
     "enabled": true,
     "duration": 369.633
   },
@@ -172,7 +172,7 @@ const FALLBACK_PLAYLIST = [
     "year": 1994,
     "audioUrl": "assets/audio/Jeeta Tha Jiske Liye .mp3",
     "coverUrl": "assets/images/covers/jeeta-tha-jiske-liye.jpg",
-    "order": 14,
+    "order": 3,
     "enabled": true,
     "duration": 524.852
   },
@@ -208,7 +208,7 @@ const FALLBACK_PLAYLIST = [
     "year": 1991,
     "audioUrl": "assets/audio/Mera Dil Bhi Kitna Pagal Hai (Saajan).mp3",
     "coverUrl": "assets/images/covers/mera-dil-bhi-kitna-pagal-hai.jpg",
-    "order": 17,
+    "order": 2,
     "enabled": true,
     "duration": 324.963
   },
@@ -399,18 +399,23 @@ export async function getPlaylist() {
       }
 
       // Resolve cover artwork URL if available
-      if (data.coverPath) {
+      if (data.coverPath && typeof data.coverPath === "string" && data.coverPath.trim().length > 0) {
         try {
-          const coverRef = storageFns.ref(storage, data.coverPath);
+          const coverRef = storageFns.ref(storage, data.coverPath.trim());
           coverUrl = await storageFns.getDownloadURL(coverRef);
         } catch (e) {
           console.warn(`Could not resolve coverPath for song "${data.title}":`, e);
-          if (data.coverUrl && typeof data.coverUrl === "string") {
-            coverUrl = data.coverUrl;
+          if (data.coverUrl && typeof data.coverUrl === "string" && data.coverUrl.trim().length > 0) {
+            coverUrl = data.coverUrl.trim();
           }
         }
-      } else if (data.coverUrl && typeof data.coverUrl === "string") {
-        coverUrl = data.coverUrl;
+      } else if (data.coverUrl && typeof data.coverUrl === "string" && data.coverUrl.trim().length > 0) {
+        coverUrl = data.coverUrl.trim();
+      }
+
+      // Ensure coverUrl is never an empty or whitespace string
+      if (!coverUrl || typeof coverUrl !== "string" || coverUrl.trim().length === 0) {
+        coverUrl = "assets/images/default-cover.svg";
       }
 
       return {
