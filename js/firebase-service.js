@@ -356,7 +356,6 @@ export async function getPlaylist() {
   try {
     const fb = await initFirebase();
     if (!fb) {
-      console.table([...FALLBACK_PLAYLIST].sort((a, b) => a.order - b.order));
       return [...FALLBACK_PLAYLIST].sort((a, b) => a.order - b.order);
     }
 
