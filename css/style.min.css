@@ -107,7 +107,7 @@ body {
       rgba(135, 82, 42, 0.12) 0%,
       rgba(10, 5, 2, 0.55) 90%
     ),
-    url("../assets/images/wood-cabinet-panel.jpg");
+    url("../assets/images/wood-cabinet-panel.avif");
   background-repeat: repeat-x;
   background-position: center center;
   background-size: auto 100%;
@@ -909,7 +909,7 @@ body {
   }
 
   .image-view {
-    background-image: url("../assets/images/mobile-saloon-background.webp");
+    background-image: url("../assets/images/mobile-saloon-background.avif");
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
