@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 320" width="350" height="320">
+  <defs>
+    <!-- Chrome Arm Tube Gradient -->
+    <linearGradient id="chromeArm" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4a4a4a"/>
+      <stop offset="25%" stop-color="#e1e1e1"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="75%" stop-color="#b0b0b0"/>
+      <stop offset="100%" stop-color="#333333"/>
+    </linearGradient>
+
+    <!-- Brass Headshell & Counterweight Highlights -->
+    <linearGradient id="brassMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5e2b3"/>
+      <stop offset="40%" stop-color="#be9347"/>
+      <stop offset="80%" stop-color="#7a5a22"/>
+      <stop offset="100%" stop-color="#3d2b0e"/>
+    </linearGradient>
+
+    <!-- Pivot Turret Radial Gradient -->
+    <radialGradient id="turretKnob" cx="40%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#d9d9d9"/>
+      <stop offset="50%" stop-color="#6e6e6e"/>
+      <stop offset="90%" stop-color="#242424"/>
+      <stop offset="100%" stop-color="#0b0b0b"/>
+    </radialGradient>
+
+    <!-- Realism Drop Shadow for Elevation Above Record -->
+    <filter id="armShadow" x="-20%" y="-20%" width="150%" height="150%">
+      <feDropShadow dx="8" dy="12" stdDeviation="7" flood-color="#000000" flood-opacity="0.8"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#armShadow)">
+    <!-- 1. Pivot Turret & Base Mount (Top Right) -->
+    <g transform="translate(290, 70)">
+      <!-- Base Flange Ring -->
+      <circle cx="0" cy="0" r="30" fill="#14110f" stroke="#3a2c20" stroke-width="2.5"/>
+      <circle cx="-18" cy="-14" r="2.5" fill="url(#brassMetal)"/>
+      <circle cx="18" cy="-14" r="2.5" fill="url(#brassMetal)"/>
+      <circle cx="0" cy="20" r="2.5" fill="url(#brassMetal)"/>
+
+      <!-- Turret Gimbal Ring -->
+      <circle cx="0" cy="0" r="22" fill="url(#turretKnob)" stroke="#555555" stroke-width="1.5"/>
+      <circle cx="0" cy="0" r="16" fill="#1b1b1b" stroke="#333333" stroke-width="1"/>
+      <circle cx="0" cy="0" r="11" fill="url(#brassMetal)"/>
+
+      <!-- Rear Counterweight Extension Tube -->
+      <rect x="-9" y="-42" width="18" height="26" rx="2" fill="#292929" stroke="#121212" stroke-width="1"/>
+      <!-- Cylindrical Chrome Counterweight -->
+      <rect x="-16" y="-38" width="32" height="17" rx="3" fill="url(#chromeArm)" stroke="#3d3d3d" stroke-width="1"/>
+      <line x1="-16" y1="-29.5" x2="16" y2="-29.5" stroke="#111111" stroke-width="1.8"/>
+      <!-- Weight Adjustment Brass Band -->
+      <rect x="-16" y="-25.5" width="32" height="4.5" fill="url(#brassMetal)"/>
+    </g>
+
+    <!-- 2. S-Curved Chrome Tonearm Tube -->
+    <path d="M 290 75 
+             C 280 135, 260 195, 195 230 
+             C 155 252, 95 245, 50 285" 
+          fill="none" 
+          stroke="url(#chromeArm)" 
+          stroke-width="7.5" 
+          stroke-linecap="round"/>
+
+    <!-- 3. Headshell Connection Collar -->
+    <circle cx="50" cy="285" r="5.5" fill="url(#brassMetal)" stroke="#1a140b" stroke-width="1"/>
+
+    <!-- 4. Cartridge & Headshell (Stylus End) -->
+    <g transform="translate(50, 285) rotate(-42)">
+      <!-- Main Brass Headshell Block -->
+      <rect x="-6" y="0" width="13" height="36" rx="2.5" fill="url(#brassMetal)" stroke="#261b0a" stroke-width="1.2"/>
+
+      <!-- Finger Cueing Lever -->
+      <path d="M 7 15 Q 18 15 20 8" fill="none" stroke="url(#chromeArm)" stroke-width="2.2" stroke-linecap="round"/>
+
+      <!-- Cartridge Underside -->
+      <rect x="-4" y="20" width="9" height="15" rx="1.5" fill="#171717"/>
+
+      <!-- Top Screws -->
+      <circle cx="-1.5" cy="8" r="1.5" fill="#1c1c1c"/>
+      <circle cx="5" cy="8" r="1.5" fill="#1c1c1c"/>
+
+      <!-- Stylus Diamond / Cantilever Tip -->
+      <polygon points="0.5,36 -1.5,39.5 2.5,39.5" fill="#f0c663"/>
+    </g>
+  </g>
+</svg>

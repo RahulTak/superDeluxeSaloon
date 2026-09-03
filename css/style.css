@@ -392,58 +392,30 @@ html, body {
   100% { transform: rotate(360deg); }
 }
 
-/* Tonearm & Needle Assembly */
+/* Tonearm & Needle Assembly (Using Provided Asset) */
 .tonearm-assembly {
   position: absolute;
-  right: -5px;
-  top: 4px;
-  width: 75px;
-  height: 112px;
+  right: -24px;
+  top: -12px;
+  width: 130px;
+  height: 118px;
   pointer-events: none;
   z-index: 10;
-}
-
-.tonearm-base {
-  position: absolute;
-  right: 6px;
-  top: 8px;
-  width: 20px;
-  height: 20px;
-  background: radial-gradient(circle, #f0d58a 0%, #a47b2c 70%, #3a280b 100%);
-  border-radius: 50%;
-  border: 1.5px solid #4a3312;
-  box-shadow: 0 3px 8px rgba(0,0,0,0.8);
-}
-
-.tonearm-rod {
-  position: absolute;
-  right: 14px;
-  top: 16px;
-  width: 3.5px;
-  height: 84px;
-  background: linear-gradient(90deg, #d8d8d8 0%, #ffffff 40%, #8a8a8a 100%);
-  transform-origin: top center;
-  transform: rotate(-12deg);
-  border-radius: 2px;
-  box-shadow: 2px 4px 8px rgba(0,0,0,0.6);
+  transform-origin: 82.86% 21.88%;
+  transform: rotate(-60deg);
   transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.needle-cartridge {
-  position: absolute;
-  bottom: -3px;
-  left: -3px;
-  width: 10px;
-  height: 14px;
-  background: linear-gradient(135deg, #333 0%, #111 100%);
-  border: 1px solid #d4af37;
-  border-radius: 2px;
-  transform: rotate(20deg);
+.tonearm-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 /* Needle Playing State: lowered over record */
-.tonearm-assembly.needle-down .tonearm-rod {
-  transform: rotate(18deg);
+.tonearm-assembly.needle-down {
+  transform: rotate(-10deg);
 }
 
 /* ==========================================================================
@@ -798,7 +770,7 @@ html, body {
     animation: none !important;
   }
 
-  .tonearm-rod {
+  .tonearm-assembly {
     transition: none !important;
   }
 }
