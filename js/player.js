@@ -144,6 +144,8 @@ export class SaloonAudioPlayer {
    */
   setPlaylist(songs) {
     if (!Array.isArray(songs) || songs.length === 0) return;
+    console.log("🎵 Songs received:", songs);
+  console.table(songs);
     this.playlist = songs;
     this.currentIndex = 0;
     this.failedTrackIds.clear();
