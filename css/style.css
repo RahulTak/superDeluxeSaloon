@@ -920,6 +920,8 @@ html, body {
     justify-content: space-between;
     gap: 6px;
     flex-shrink: 0;
+    position: relative;
+    left: 0;
   }
 
   .volume-unit {
@@ -947,12 +949,17 @@ html, body {
   }
 
   .transport-controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-}
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: auto;
+    z-index: 5;
+  }
 
 
   .track-btn {
