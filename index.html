@@ -11,7 +11,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://*.firebaseio.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://firebasestorage.googleapis.com https://*.googleusercontent.com; media-src 'self' blob: https://firebasestorage.googleapis.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://firebasestorage.googleapis.com;">
 
   <!-- Preload Critical LCP Background Image based on Device Viewport -->
-  <link rel="preload" as="image" href="assets/images/mobile-saloon-background.webp" media="(max-width: 767px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/images/mobile-saloon-background.avif" media="(max-width: 767px)" fetchpriority="high">
   <link rel="preload" as="image" href="assets/images/saloon-background.webp" media="(min-width: 768px)" fetchpriority="high">
 
   <!-- Optimized Google Fonts Delivery (Non-render-blocking with display=swap) -->
@@ -34,7 +34,7 @@
     <!-- TOP PRIMARY AREA: FULL-SCREEN HERO BACKGROUND LAYER -->
     <main class="image-view" id="imageView" role="region" aria-label="Saloon Image View">
       <picture class="saloon-hero-picture">
-        <source media="(max-width: 767px)" srcset="assets/images/mobile-saloon-background.webp">
+        <source media="(max-width: 767px)" srcset="assets/images/mobile-saloon-background.avif">
         <img class="saloon-hero-img" src="assets/images/saloon-background.webp" alt="Super Deluxe Saloon" fetchpriority="high" decoding="async">
       </picture>
     </main>

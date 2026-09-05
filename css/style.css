@@ -812,7 +812,7 @@ html, body {
   }
 
   .image-view {
-    background-image: url('../assets/images/mobile-saloon-background.webp');
+    background-image: url('../assets/images/mobile-saloon-background.avif');
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
@@ -947,10 +947,13 @@ html, body {
   }
 
   .transport-controls {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
 
   .track-btn {
     width: 38px;
