@@ -33,6 +33,7 @@ export class SaloonAudioPlayer {
     this.audio.volume = this.volume;
 
     this.initAudioEvents();
+    this.initMediaSession();
   }
 
   /**
@@ -82,16 +83,28 @@ export class SaloonAudioPlayer {
 
     this.audio.addEventListener("play", () => {
       this.setState(PlayerState.PLAYING);
+      if ("mediaSession" in navigator) {
+        navigator.mediaSession.playbackState = "playing";
+      }
+      this.updateMediaSessionPosition();
     });
 
     this.audio.addEventListener("playing", () => {
       this.setState(PlayerState.PLAYING);
+      if ("mediaSession" in navigator) {
+        navigator.mediaSession.playbackState = "playing";
+      }
+      this.updateMediaSessionPosition();
     });
 
     this.audio.addEventListener("pause", () => {
       if (this.state !== PlayerState.LOADING && this.state !== PlayerState.ERROR) {
         this.setState(PlayerState.PAUSED);
       }
+      if ("mediaSession" in navigator) {
+        navigator.mediaSession.playbackState = "paused";
+      }
+      this.updateMediaSessionPosition();
     });
 
     this.audio.addEventListener("waiting", () => {
@@ -110,6 +123,7 @@ export class SaloonAudioPlayer {
       this.notify("durationchange", {
         duration: this.audio.duration || 0
       });
+      this.updateMediaSessionPosition();
     });
 
     // Continuous Radio Mode: Loop to next track upon track completion
@@ -161,6 +175,130 @@ export class SaloonAudioPlayer {
   }
 
   /**
+   * Set up Media Session API for mobile lock screen & background audio.
+   */
+  initMediaSession() {
+    if (!("mediaSession" in navigator)) return;
+
+    const actionHandlers = [
+      ["play", () => {
+        this.play().catch(() => {});
+      }],
+      ["pause", () => {
+        this.pause();
+      }],
+      ["previoustrack", () => {
+        this.previous(true);
+      }],
+      ["nexttrack", () => {
+        this.next(true);
+      }],
+      ["seekto", (details) => {
+        if (details && typeof details.seekTime === "number" && Number.isFinite(details.seekTime)) {
+          if (details.fastSeek && typeof this.audio.fastSeek === "function") {
+            this.audio.fastSeek(details.seekTime);
+          } else {
+            this.audio.currentTime = details.seekTime;
+          }
+          this.updateMediaSessionPosition();
+        }
+      }],
+      ["seekbackward", (details) => {
+        const skip = (details && details.seekOffset) || 10;
+        this.audio.currentTime = Math.max(0, this.audio.currentTime - skip);
+        this.updateMediaSessionPosition();
+      }],
+      ["seekforward", (details) => {
+        const skip = (details && details.seekOffset) || 10;
+        const dur = this.audio.duration || 0;
+        this.audio.currentTime = dur > 0 ? Math.min(dur, this.audio.currentTime + skip) : this.audio.currentTime + skip;
+        this.updateMediaSessionPosition();
+      }],
+      ["stop", () => {
+        this.pause();
+      }]
+    ];
+
+    for (const [action, handler] of actionHandlers) {
+      try {
+        navigator.mediaSession.setActionHandler(action, handler);
+      } catch (e) {
+        // Safe skip if an action is unsupported by the platform
+      }
+    }
+  }
+
+  /**
+   * Update navigator.mediaSession.metadata using existing track properties.
+   * Uses existing album artwork URL where available; safely omits it if not available.
+   * @param {Object} track
+   */
+  updateMediaSessionMetadata(track) {
+    if (!("mediaSession" in navigator)) return;
+
+    if (!track) {
+      try {
+        navigator.mediaSession.metadata = null;
+      } catch (e) {}
+      return;
+    }
+
+    const title = track.title || "Vintage Saloon Radio";
+    const artist = track.artist || "Super Deluxe Saloon";
+    const album = track.album || "Super Deluxe Mix";
+
+    // Use existing artwork URL if present, safely omit if not available
+    const artwork = [];
+    if (track.coverUrl && typeof track.coverUrl === "string" && track.coverUrl.trim().length > 0) {
+      try {
+        const absoluteCoverUrl = new URL(track.coverUrl.trim(), window.location.href).href;
+        artwork.push(
+          { src: absoluteCoverUrl, sizes: "96x96" },
+          { src: absoluteCoverUrl, sizes: "128x128" },
+          { src: absoluteCoverUrl, sizes: "192x192" },
+          { src: absoluteCoverUrl, sizes: "256x256" },
+          { src: absoluteCoverUrl, sizes: "384x384" },
+          { src: absoluteCoverUrl, sizes: "512x512" }
+        );
+      } catch (e) {
+        // If URL parsing fails, safely omit artwork
+      }
+    }
+
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title,
+        artist,
+        album,
+        artwork
+      });
+    } catch (e) {
+      console.warn("Could not assign MediaSession metadata:", e);
+    }
+  }
+
+  /**
+   * Sync current playback position and duration to the lock screen.
+   */
+  updateMediaSessionPosition() {
+    if (!("mediaSession" in navigator) || !("setPositionState" in navigator.mediaSession)) return;
+
+    try {
+      const duration = this.audio.duration;
+      if (duration && Number.isFinite(duration) && duration > 0) {
+        const position = Math.max(0, Math.min(this.audio.currentTime, duration));
+        navigator.mediaSession.setPositionState({
+          duration: duration,
+          playbackRate: this.audio.playbackRate || 1,
+          position: position
+        });
+      }
+    } catch (e) {
+      // Ignore non-fatal position sync errors
+    }
+  }
+
+  /**
    * Internal helper to load current track into audio element.
    * @param {boolean} autoPlay - Whether to trigger play immediately
    */
@@ -170,10 +308,8 @@ export class SaloonAudioPlayer {
 
     this.audio.preload = autoPlay ? "auto" : "none";
     this.audio.src = track.audioUrl;
-    if (autoPlay) {
-      this.audio.load();
-    }
 
+    this.updateMediaSessionMetadata(track);
     this.notify("trackchange", { track, index: this.currentIndex });
 
     if (autoPlay) {
@@ -265,6 +401,7 @@ export class SaloonAudioPlayer {
     if (!this.audio.duration || !Number.isFinite(this.audio.duration)) return;
     const clamped = Math.max(0, Math.min(1, percentage));
     this.audio.currentTime = clamped * this.audio.duration;
+    this.updateMediaSessionPosition();
   }
 
   /**
