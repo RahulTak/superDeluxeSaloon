@@ -664,7 +664,7 @@ html, body {
   text-transform: uppercase;
 }
 
-/* Accessible hidden range slider */
+/* Accessible hidden range slider & screen reader content */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -678,8 +678,66 @@ html, body {
 }
 
 /* ==========================================================================
-   RESPONSIVE DESIGN (Cinematic Desktop -> Tablet -> Mobile)
+   GOOGLE ADSENSE CONTROLLED CONTAINERS (STRICT MAXIMUM 2 SLOTS)
    ========================================================================== */
+
+.adsense-slot-wrapper {
+  display: none; /* Remains strictly dormant/invisible until credentials are provided */
+  position: absolute;
+  z-index: 5; /* Positioned in upper image layer, strictly isolated from bottom console (z-index: 20) */
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+  overflow: hidden;
+}
+
+/* Ad Slot 1: Discreet Top Sponsorship Banner */
+.adsense-slot-1 {
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 728px;
+  width: calc(100% - 32px);
+  max-height: 90px;
+}
+
+/* Ad Slot 2: Discreet Upper Corner Sponsorship Unit */
+.adsense-slot-2 {
+  top: 115px;
+  right: 16px;
+  max-width: 300px;
+  max-height: 250px;
+}
+
+.ad-label {
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  letter-spacing: 1.5px;
+  color: var(--color-brass-light);
+  opacity: 0.75;
+  margin-bottom: 2px;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.ad-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 767px) {
+  .adsense-slot-1 {
+    top: 8px;
+    width: calc(100% - 20px);
+    max-height: 60px;
+  }
+
+  /* Hard mobile safety constraint: Never crowd mobile viewport with secondary ad unit */
+  .adsense-slot-2 {
+    display: none !important;
+  }
+}
 
 /* ==========================================================================
    RESPONSIVE DESIGN (Cinematic Desktop -> Laptop -> Tablet -> Mobile)

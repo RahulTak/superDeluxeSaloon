@@ -1,0 +1,11 @@
+# Super Deluxe Saloon - Robots Configuration
+User-agent: *
+Allow: /
+
+# Allow crawling of styling, scripts, and visual assets for complete indexing
+Allow: /css/
+Allow: /js/
+Allow: /assets/
+
+# Sitemap location (Update https://YOUR_PRODUCTION_DOMAIN.com with your live domain)
+Sitemap: https://YOUR_PRODUCTION_DOMAIN.com/sitemap.xml

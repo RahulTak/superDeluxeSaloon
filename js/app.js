@@ -7,6 +7,7 @@
 
 import { SaloonAudioPlayer, PlayerState } from './player.js';
 import { getPlaylist } from './firebase-service.js';
+import { initAdSense } from './adsense-service.js';
 
 document.addEventListener("DOMContentLoaded", async () => {
   // DOM Elements
@@ -395,4 +396,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   } catch (err) {
     console.error("Initialization error loading playlist:", err);
   }
+
+  // Initialize Controlled Google AdSense (Strict 2-ad limit, dormant if unconfigured)
+  initAdSense();
 });
