@@ -7,13 +7,13 @@
 
 export const adsenseConfig = {
   // Your Google AdSense Publisher Client ID (e.g. "ca-pub-1234567890123456")
-  clientId: "YOUR_ADSENSE_CLIENT_ID",
+  clientId: "ca-pub-5209652168138797",
 
   // Ad Slot 1 ID (e.g. "1234567890")
-  slot1Id: "YOUR_ADSENSE_SLOT_1",
+  slot1Id: "8243972979",
 
   // Ad Slot 2 ID (e.g. "9876543210")
-  slot2Id: "YOUR_ADSENSE_SLOT_2",
+  slot2Id: "5754726803",
 
   // Hard safety limit enforced at runtime
   maxAllowedAds: 2
