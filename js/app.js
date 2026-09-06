@@ -67,7 +67,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (trackAlbumYear) trackAlbumYear.textContent = "Est. 1997";
       if (trackCover) {
         trackCover.src = DEFAULT_COVER;
-        trackCover.alt = "Album Cover";
+        trackCover.alt = "Super Deluxe Saloon - Vintage Album Artwork";
       }
       return;
     }
@@ -90,7 +90,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     if (trackCover) {
       trackCover.src = coverSrc;
-      trackCover.alt = `${track.title || 'Track'} album artwork`;
+      const title = track.title || "Vintage Track";
+      const artist = track.artist ? ` by ${track.artist}` : "";
+      trackCover.alt = `${title}${artist} - Album Artwork`;
     }
   }
 

@@ -7,5 +7,5 @@ Allow: /css/
 Allow: /js/
 Allow: /assets/
 
-# Sitemap location (Update https://YOUR_PRODUCTION_DOMAIN.com with your live domain)
-Sitemap: https://YOUR_PRODUCTION_DOMAIN.com/sitemap.xml
+# Sitemap location
+Sitemap: https://superdeluxesaloon.in/sitemap.xml

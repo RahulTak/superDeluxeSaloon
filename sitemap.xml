@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Replace https://YOUR_PRODUCTION_DOMAIN.com with your actual production domain (e.g., https://superdeluxesaloon.web.app) -->
   <url>
-    <loc>https://YOUR_PRODUCTION_DOMAIN.com/</loc>
+    <loc>https://superdeluxesaloon.in/</loc>
     <lastmod>2026-09-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
