@@ -361,7 +361,7 @@ export async function getPlaylist() {
   try {
     const fb = await initFirebase();
     if (!fb) {
-      cachedPlaylist = [...FALLBACK_PLAYLIST].sort((a, b) => a.order - b.order);
+      cachedPlaylist = [...FALLBACK_PLAYLIST].sort(() => Math.random() - 0.5);
       return cachedPlaylist;
     }
 
