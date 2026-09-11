@@ -8,10 +8,21 @@
 import { SaloonAudioPlayer, PlayerState } from './player.js';
 import { getPlaylist } from './firebase-service.js';
 import { initAdSense } from './adsense-service.js';
+import {
+  initAnalytics,
+  trackPlayMusic,
+  trackPauseMusic,
+  trackNextTrack,
+  trackPreviousTrack,
+  attachPlayerAnalytics
+} from './analytics-service.js';
 
 document.addEventListener("DOMContentLoaded", async () => {
   // DOM Elements
   const player = new SaloonAudioPlayer();
+
+  // Attach GA4 player observers (track_started, track_completed, auto-next)
+  attachPlayerAnalytics(player);
 
   const playPauseBtn = document.getElementById("playPauseBtn");
   const prevBtn = document.getElementById("prevBtn");
@@ -197,15 +208,24 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   // Controls Event Listeners
   playPauseBtn.addEventListener("click", () => {
+    const isPlaying = player.isPlaying();
+    const track = player.getCurrentTrack();
     player.togglePlay();
+    if (isPlaying) {
+      trackPauseMusic(track);
+    } else {
+      trackPlayMusic(track);
+    }
   });
 
   prevBtn.addEventListener("click", () => {
     player.previous(player.userHasInteracted);
+    trackPreviousTrack(player.getCurrentTrack());
   });
 
   nextBtn.addEventListener("click", () => {
     player.next(player.userHasInteracted);
+    trackNextTrack(player.getCurrentTrack(), "user");
   });
 
   if (favoriteBtn) {
@@ -353,13 +373,21 @@ document.addEventListener("DOMContentLoaded", async () => {
       case "Space":
       case "KeyK":
         e.preventDefault();
+        const wasPlaying = player.isPlaying();
+        const activeTrack = player.getCurrentTrack();
         player.togglePlay();
+        if (wasPlaying) {
+          trackPauseMusic(activeTrack);
+        } else {
+          trackPlayMusic(activeTrack);
+        }
         break;
       case "ArrowLeft":
       case "KeyJ":
         e.preventDefault();
         if (e.shiftKey) {
           player.previous(player.userHasInteracted);
+          trackPreviousTrack(player.getCurrentTrack());
         } else {
           player.seek((player.audio.currentTime - 5) / (player.audio.duration || 1));
         }
@@ -369,6 +397,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         e.preventDefault();
         if (e.shiftKey) {
           player.next(player.userHasInteracted);
+          trackNextTrack(player.getCurrentTrack(), "user");
         } else {
           player.seek((player.audio.currentTime + 5) / (player.audio.duration || 1));
         }
@@ -401,4 +430,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   // Initialize Controlled Google AdSense (Strict 2-ad limit, dormant if unconfigured)
   initAdSense();
+
+  // Initialize Google Analytics 4 (gtag.js)
+  initAnalytics();
 });

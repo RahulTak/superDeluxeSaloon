@@ -128,7 +128,9 @@ export class SaloonAudioPlayer {
 
     // Continuous Radio Mode: Loop to next track upon track completion
     this.audio.addEventListener("ended", () => {
+      const completedTrack = this.getCurrentTrack();
       console.log("📻 Track ended. Moving to next record in radio loop...");
+      this.notify("trackended", { track: completedTrack });
       this.next(true);
     });
 
