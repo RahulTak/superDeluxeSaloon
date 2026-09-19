@@ -31,10 +31,12 @@
 
 html, body {
   width: 100%;
-  height: 100%;
+  min-height: 100%;
   margin: 0;
   padding: 0;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-behavior: smooth;
   background-color: var(--color-bg-dark);
   font-family: var(--font-sans);
   color: var(--color-text-cream);
@@ -44,14 +46,27 @@ html, body {
 }
 
 /* ==========================================================================
-   PAGE CONTAINER (FULL VIEWPORT)
+   PAGE CONTAINER (FULL VIEWPORT MINIMUM)
    ========================================================================== */
 
 .page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  position: relative;
+  overflow-x: hidden;
+  background-color: #0b0705;
+}
+
+/* ==========================================================================
+   HERO VIEWPORT CONTAINER (PRESERVES EXACT 100% INITIAL VIEWPORT PRESENTATION)
+   ========================================================================== */
+
+.hero-container {
+  position: relative;
+  width: 100%;
   height: 100vh;
   height: 100dvh;
-  width: 100vw;
-  position: relative;
   overflow: hidden;
   background-color: #0b0705;
 }
@@ -683,39 +698,31 @@ html, body {
 
 .adsense-slot-wrapper {
   display: none; /* Remains strictly dormant/invisible until credentials are provided */
-  position: absolute;
-  z-index: 5; /* Positioned in upper image layer, strictly isolated from bottom console (z-index: 20) */
+  position: relative;
+  z-index: 5;
   flex-direction: column;
   align-items: center;
   pointer-events: auto;
   overflow: hidden;
 }
 
-/* Ad Slot 1: Discreet Top Sponsorship Banner */
-.adsense-slot-1 {
-  top: 14px;
-  left: 50%;
-  transform: translateX(-50%);
+.in-content-ad {
+  margin: 40px auto;
   max-width: 728px;
   width: calc(100% - 32px);
-  max-height: 90px;
-}
-
-/* Ad Slot 2: Discreet Upper Corner Sponsorship Unit */
-.adsense-slot-2 {
-  top: 115px;
-  right: 16px;
-  max-width: 300px;
-  max-height: 250px;
+  background: rgba(18, 10, 6, 0.5);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  border-radius: 6px;
+  padding: 12px 8px;
 }
 
 .ad-label {
   font-family: var(--font-mono);
-  font-size: 0.52rem;
+  font-size: 0.55rem;
   letter-spacing: 1.5px;
   color: var(--color-brass-light);
   opacity: 0.75;
-  margin-bottom: 2px;
+  margin-bottom: 6px;
   text-transform: uppercase;
   pointer-events: none;
 }
@@ -727,15 +734,10 @@ html, body {
 }
 
 @media (max-width: 767px) {
-  .adsense-slot-1 {
-    top: 8px;
-    width: calc(100% - 20px);
-    max-height: 60px;
-  }
-
-  /* Hard mobile safety constraint: Never crowd mobile viewport with secondary ad unit */
-  .adsense-slot-2 {
-    display: none !important;
+  .in-content-ad {
+    margin: 28px auto;
+    width: calc(100% - 24px);
+    padding: 8px 4px;
   }
 }
 
@@ -1228,6 +1230,268 @@ html, body {
 
   .tonearm-assembly {
     transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   VISIBLE PUBLISHER CONTENT SECTIONS (AUTHENTIC RETRO EDITORIAL THEME)
+   ========================================================================== */
+
+.saloon-content-wrapper {
+  user-select: text;
+  -webkit-user-select: text;
+  background: linear-gradient(180deg, #110905 0%, #0c0704 50%, #070402 100%);
+  color: var(--color-text-cream);
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  border-top: 2px solid rgba(212, 175, 55, 0.25);
+  box-shadow: 0 -12px 30px rgba(0, 0, 0, 0.85);
+}
+
+.saloon-section {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 56px 24px;
+  position: relative;
+}
+
+.saloon-section + .saloon-section {
+  border-top: 1px solid rgba(212, 175, 55, 0.1);
+}
+
+.section-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+  color: var(--color-brass-light);
+  margin-bottom: 24px;
+  line-height: 1.3;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+  letter-spacing: 0.5px;
+}
+
+.lead-intro {
+  font-size: clamp(1.05rem, 2vw, 1.2rem);
+  line-height: 1.7;
+  color: var(--color-text-gold);
+  font-weight: 500;
+  margin-bottom: 22px;
+}
+
+.saloon-section p {
+  font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+  line-height: 1.8;
+  color: var(--color-text-cream);
+  margin-bottom: 18px;
+  opacity: 0.92;
+}
+
+.saloon-section p:last-child {
+  margin-bottom: 0;
+}
+
+/* Features Grid */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.feature-card {
+  background: rgba(30, 17, 10, 0.65);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.feature-card:hover {
+  border-color: rgba(212, 175, 55, 0.4);
+  transform: translateY(-2px);
+}
+
+.feature-title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--color-text-gold);
+  margin-bottom: 12px;
+}
+
+.feature-card p {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--color-text-dim);
+  margin-bottom: 0;
+}
+
+/* FAQ Native Accordion */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.faq-item {
+  background: rgba(26, 14, 7, 0.6);
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.faq-item[open] {
+  border-color: rgba(212, 175, 55, 0.45);
+  background: rgba(36, 20, 10, 0.75);
+}
+
+.faq-summary {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--color-brass-light);
+  padding: 16px 20px;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+  font-weight: 600;
+}
+
+.faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 1.3rem;
+  color: var(--color-brass);
+  transition: transform 0.2s ease;
+  line-height: 1;
+  margin-left: 12px;
+}
+
+.faq-item[open] .faq-summary::after {
+  content: "−";
+  color: var(--color-text-gold);
+}
+
+.faq-summary:focus-visible {
+  outline: 2px solid var(--color-brass);
+  outline-offset: -2px;
+}
+
+.faq-content {
+  padding: 0 20px 18px 20px;
+  border-top: 1px solid rgba(212, 175, 55, 0.1);
+  padding-top: 14px;
+}
+
+.faq-content p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--color-text-dim);
+  margin-bottom: 0;
+}
+
+/* Closing CTA Section */
+.closing-section {
+  text-align: center;
+  padding: 64px 24px 72px;
+}
+
+.closing-welcome {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--color-text-gold);
+  margin: 24px 0 32px !important;
+  font-style: italic;
+}
+
+.closing-cta-wrapper {
+  margin-top: 24px;
+}
+
+.saloon-cta-btn {
+  display: inline-block;
+  background: linear-gradient(180deg, #d4af37 0%, #8c6a28 100%);
+  color: #160b05;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 14px 32px;
+  border-radius: 6px;
+  text-decoration: none;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  border: 1px solid #e5be65;
+}
+
+.saloon-cta-btn:hover {
+  background: linear-gradient(180deg, #f5df97 0%, #a88132 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.saloon-cta-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(212, 175, 55, 0.3);
+}
+
+.saloon-cta-btn:focus-visible {
+  outline: 3px solid var(--color-brass-light);
+  outline-offset: 3px;
+}
+
+/* Visible Semantic Footer */
+.saloon-footer {
+  background-color: #080402;
+  border-top: 1px solid rgba(212, 175, 55, 0.15);
+  padding: 36px 24px 44px;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+}
+
+.saloon-footer-inner {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.saloon-footer-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--color-brass-light);
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+.saloon-footer-text {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-text-dim);
+  line-height: 1.6;
+}
+
+@media (max-width: 767px) {
+  .saloon-section {
+    padding: 40px 18px;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .saloon-cta-btn {
+    width: 100%;
+    max-width: 320px;
+    text-align: center;
   }
 }
 

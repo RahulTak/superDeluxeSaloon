@@ -51,7 +51,11 @@
         "name": "Super Deluxe Saloon",
         "alternateName": ["Super Deluxe Salon", "Super Delux Saloon", "Retro Saloon Radio"],
         "description": "Nostalgic digital music experience celebrating the ambiance of classic 90s Indian neighbourhood saloons with vintage Bollywood songs on an interactive vinyl and cassette console.",
-        "inLanguage": ["en", "hi"]
+        "inLanguage": ["en", "hi"],
+        "creator": {
+          "@type": "Person",
+          "name": "Rahul Tak"
+        }
       },
       {
         "@type": "Organization",
@@ -68,6 +72,10 @@
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "All modern browsers",
         "browserRequirements": "Requires HTML5 Audio support",
+        "creator": {
+          "@type": "Person",
+          "name": "Rahul Tak"
+        },
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -95,7 +103,7 @@
   </noscript>
 
   <!-- Stylesheet (Production Minified with Cache-Buster) -->
-  <link rel="stylesheet" href="css/style.min.css?v=3.0">
+  <link rel="stylesheet" href="css/style.min.css?v=3.1">
 </head>
 <body>
 
@@ -108,32 +116,16 @@
       <p>Vintage 90s Bollywood Music &amp; Retro Saloon — An authentic nostalgic Indian saloon experience playing classic Bollywood songs on a vintage vinyl turntable and cassette console.</p>
     </header>
 
-    <!-- Accessible Descriptive Context for Search Engines & Assistive Tech -->
-    <section class="sr-only" aria-label="About Super Deluxe Saloon">
-      <p>
-        Super Deluxe Saloon is an original, nostalgic digital music experience celebrating the timeless ambiance of classic Indian neighbourhood barber shops. Enjoy uninterrupted streaming of golden-era 90s and 2000s Hindi songs, retro Bollywood hits, and cherished saloon memories through a tactile skeuomorphic console featuring a rotating vinyl record, moving tonearm needle, cassette deck, and brass rotary volume knob.
-      </p>
-    </section>
+    <!-- HERO VIEWPORT CONTAINER (Preserves exact 100% full-viewport initial presentation) -->
+    <div class="hero-container" id="saloonHero">
 
-    <!-- TOP PRIMARY AREA: FULL-SCREEN HERO BACKGROUND LAYER -->
-    <main class="image-view" id="imageView" role="region" aria-label="Saloon Image View">
-      <picture class="saloon-hero-picture">
-        <source media="(max-width: 767px)" srcset="assets/images/mobile-saloon-background.avif">
-        <img class="saloon-hero-img" src="assets/images/saloon-background.webp" alt="Super Deluxe Saloon vintage Indian barbershop interior with authentic 1990s retro aesthetic" fetchpriority="high" decoding="async">
-      </picture>
-
-      <!-- Controlled Google AdSense Slot 1: Discrete Top Sponsorship Banner (Max 2 Ads Strict Limit) -->
-      <aside class="adsense-slot-wrapper adsense-slot-1" id="adSlot1Wrapper" aria-label="Advertisement">
-        <span class="ad-label" aria-hidden="true">ADVERTISEMENT</span>
-        <div id="adSlot1" class="ad-container"></div>
-      </aside>
-
-      <!-- Controlled Google AdSense Slot 2: Discrete Secondary Sponsorship Unit (Max 2 Ads Strict Limit) -->
-      <aside class="adsense-slot-wrapper adsense-slot-2" id="adSlot2Wrapper" aria-label="Advertisement">
-        <span class="ad-label" aria-hidden="true">ADVERTISEMENT</span>
-        <div id="adSlot2" class="ad-container"></div>
-      </aside>
-    </main>
+      <!-- TOP PRIMARY AREA: FULL-SCREEN HERO BACKGROUND LAYER -->
+      <div class="image-view" id="imageView" role="region" aria-label="Saloon Image View">
+        <picture class="saloon-hero-picture">
+          <source media="(max-width: 767px)" srcset="assets/images/mobile-saloon-background.avif">
+          <img class="saloon-hero-img" src="assets/images/saloon-background.webp" alt="Super Deluxe Saloon vintage Indian barbershop interior with authentic 1990s retro aesthetic" fetchpriority="high" decoding="async">
+        </picture>
+      </div>
 
     <!-- BOTTOM PRIMARY AREA: MUSIC VIEW (Complete existing vintage music player console) -->
     <section class="music-view" id="musicView" role="region" aria-label="Vintage Music Console">
@@ -259,10 +251,180 @@
 
       </div>
     </section>
-    
-    <!-- Accessible Semantic Footer -->
-    <footer class="sr-only">
-      <p>&copy; 2026 Super Deluxe Saloon. An authentic vintage 90s Bollywood music &amp; retro Indian saloon experience.</p>
+    </div>
+
+    <!-- MAIN VISIBLE PUBLISHER CONTENT (Substantial, original, authentic vintage content) -->
+    <main class="saloon-content-wrapper" id="mainContent">
+
+      <!-- Section 2: About Super Deluxe Saloon -->
+      <section class="saloon-section" id="about">
+        <h2 class="section-heading">About Super Deluxe Saloon</h2>
+        <p class="lead-intro">Super Deluxe Saloon is a nostalgic virtual Indian saloon experience inspired by neighbourhood barber shops of the 90s and early 2000s, combining retro Bollywood music with an interactive vintage music player.</p>
+        <p>Remember the old neighbourhood saloons where getting a haircut or a shave was more than just a quick visit?</p>
+        <p>You would sit and wait for your turn while an old music system played Bollywood songs in the background. There was the sound of clippers, the barber's conversation, the mirror in front of you, and a familiar song playing somewhere in the room.</p>
+        <p>Super Deluxe Saloon is a digital recreation of that feeling.</p>
+        <p>It was created as a small nostalgia project inspired by the Indian neighbourhood saloons of the 90s and early 2000s &mdash; a time when music was part of everyday life and a simple visit to the barber could become a memorable experience.</p>
+        <p>Instead of trying to recreate a real salon, Super Deluxe Saloon turns that atmosphere into an interactive web experience. The vintage console, rotating record, cassette deck, physical-style controls and retro surroundings are designed to make listening feel like stepping back into an old neighbourhood saloon.</p>
+      </section>
+
+      <!-- Section 3: The Retro Experience -->
+      <section class="saloon-section" id="retro-experience">
+        <h2 class="section-heading">The Retro Experience</h2>
+        <p class="lead-intro">Super Deluxe Saloon is designed around the little details that made old music systems and neighbourhood saloons memorable. The experience combines nostalgic visual design with an interactive music player so that the website feels less like a conventional music page and more like stepping into a familiar place.</p>
+        <div class="features-grid">
+          <div class="feature-card">
+            <h3 class="feature-title">Bollywood Music</h3>
+            <p>Put on a song and let the saloon atmosphere do the rest. The music experience is designed around the Bollywood sounds associated with the 90s and early 2000s, bringing together the kind of familiar soundtrack that could easily have been playing in the background during a haircut or shave.</p>
+          </div>
+          <div class="feature-card">
+            <h3 class="feature-title">The Vinyl Turntable</h3>
+            <p>The rotating record is at the heart of the console. Its movement is tied to the music experience, recreating the visual feeling of an old-fashioned turntable rather than presenting music as a simple digital button.</p>
+          </div>
+          <div class="feature-card">
+            <h3 class="feature-title">The Cassette Deck</h3>
+            <p>Before playlists lived inside our phones, music often lived on cassettes. The cassette element is a small tribute to that era and adds another familiar piece of old-school music-player design to the experience.</p>
+          </div>
+          <div class="feature-card">
+            <h3 class="feature-title">Physical-Style Controls</h3>
+            <p>The volume control, tonearm, buttons and other console elements are intentionally designed to feel tactile. The goal is to make interacting with music feel physical and nostalgic, even though the entire experience runs inside a web browser.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Google AdSense Slot 1: Discreet In-Content Unit (Directly After The Retro Experience) -->
+      <aside class="adsense-slot-wrapper in-content-ad" id="adSlot1Wrapper" aria-label="Advertisement">
+        <span class="ad-label" aria-hidden="true">ADVERTISEMENT</span>
+        <div id="adSlot1" class="ad-container"></div>
+      </aside>
+
+      <!-- Section 4: Why 90s & 2000s Bollywood Music Feels So Nostalgic -->
+      <section class="saloon-section" id="nostalgia">
+        <h2 class="section-heading">Why 90s &amp; 2000s Bollywood Music Feels So Nostalgic</h2>
+        <p>For many people who grew up in India during the 90s and early 2000s, music was closely connected to everyday places and routines.</p>
+        <p>Songs weren't necessarily something you searched for on a phone. They came from radios, cassette players, televisions, music systems, shops, buses, homes and neighbourhood businesses.</p>
+        <p>A saloon could be one of those places.</p>
+        <p>You might not have chosen the song yourself. It was simply playing in the background while you waited for your turn. Years later, hearing the same kind of music can bring back memories of those ordinary moments.</p>
+        <p>That's the feeling Super Deluxe Saloon is trying to capture &mdash; not simply a collection of old songs, but the atmosphere surrounding them.</p>
+      </section>
+
+      <!-- Section 5: How Super Deluxe Saloon Works -->
+      <section class="saloon-section" id="how-it-works">
+        <h2 class="section-heading">How Super Deluxe Saloon Works</h2>
+        <p>Super Deluxe Saloon is designed to be simple. There is no account to create and no complicated interface to learn. Open the saloon, press play and let the music run.</p>
+        <p>The interactive console provides the main controls for the experience. You can play and pause the current track, move between tracks, adjust the volume and follow the progress of the song.</p>
+        <p>The visual elements of the console respond to the music, including the rotating record and other player animations. The layout is also designed to work across desktop and mobile screens so the experience can be enjoyed from different devices.</p>
+        <p>The goal is deliberately simple: open the saloon, press play, and enjoy the nostalgia.</p>
+      </section>
+
+      <!-- Section 6: Behind the Build -->
+      <section class="saloon-section" id="behind-the-build">
+        <h2 class="section-heading">Behind the Build</h2>
+        <p>Super Deluxe Saloon started with a simple idea: what if the feeling of sitting inside an old Indian neighbourhood saloon could be recreated as an interactive website?</p>
+        <p>The project combines vintage visual design with modern web technology. Instead of presenting the experience as a conventional music website, the interface was designed around a physical-looking wooden console inspired by older music equipment.</p>
+        <p>The rotating vinyl, cassette deck, tonearm, controls and animations are all part of the same experience. The website is also designed to remain lightweight and responsive so that the nostalgic interface doesn't get in the way of actually using it.</p>
+        <p>The result is intentionally somewhere between a website, a digital memory and an interactive music player.</p>
+      </section>
+
+      <!-- Google AdSense Slot 2: Discreet In-Content Unit (Directly After Behind the Build) -->
+      <aside class="adsense-slot-wrapper in-content-ad" id="adSlot2Wrapper" aria-label="Advertisement">
+        <span class="ad-label" aria-hidden="true">ADVERTISEMENT</span>
+        <div id="adSlot2" class="ad-container"></div>
+      </aside>
+
+      <!-- Section 7: About the Creator -->
+      <section class="saloon-section" id="about-creator">
+        <h2 class="section-heading">About the Creator</h2>
+        <p>Super Deluxe Saloon is an independent web project created by Rahul Tak.</p>
+        <p>The project combines an interest in web engineering with a fascination for the small details that made older Indian music and neighbourhood saloons memorable.</p>
+        <p>The idea was to take a familiar memory and reinterpret it as an interactive digital experience &mdash; keeping the atmosphere nostalgic while using modern web technology underneath.</p>
+      </section>
+
+      <!-- Section 8: Frequently Asked Questions -->
+      <section class="saloon-section" id="faq">
+        <h2 class="section-heading">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-summary">What is Super Deluxe Saloon?</summary>
+            <div class="faq-content">
+              <p>Super Deluxe Saloon is a nostalgic interactive web experience inspired by the old Indian neighbourhood saloons of the 90s and early 2000s. It combines a retro saloon environment with an interactive music console designed around classic Bollywood nostalgia.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">Is Super Deluxe Saloon a real barber shop?</summary>
+            <div class="faq-content">
+              <p>No. Super Deluxe Saloon is a digital experience created to recreate the atmosphere and memories associated with an old-school Indian neighbourhood saloon.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">Is Super Deluxe Saloon free to use?</summary>
+            <div class="faq-content">
+              <p>Yes. The website is designed as a free browser-based experience. You can open the site and interact with the music player without creating an account.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">Can I use Super Deluxe Saloon on my phone?</summary>
+            <div class="faq-content">
+              <p>Yes. The experience is designed to work on both desktop and mobile screens, with a responsive layout adapted for smaller devices.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">What kind of music does Super Deluxe Saloon feature?</summary>
+            <div class="faq-content">
+              <p>The experience is centered around nostalgic Hindi and Bollywood music associated with the 90s and early 2000s. The available tracks are presented through the vintage music-player experience.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">How do I start the music?</summary>
+            <div class="faq-content">
+              <p>Open Super Deluxe Saloon and press the Play button on the music console. Once playback begins, you can use the player controls to pause, change tracks and adjust the volume.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">Can I skip a song?</summary>
+            <div class="faq-content">
+              <p>Yes. The music console includes previous and next controls so you can move through the available playlist.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">Why does the vinyl record rotate?</summary>
+            <div class="faq-content">
+              <p>The rotating record is part of the visual experience. It is designed to make the digital player feel more like a physical vintage music console.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">Why did you create Super Deluxe Saloon?</summary>
+            <div class="faq-content">
+              <p>The project was created to recreate a familiar piece of Indian nostalgia &mdash; sitting inside a neighbourhood saloon while Bollywood music played somewhere in the background. The goal is to turn that ordinary memory into something people can experience again through the web.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-summary">Does the website require an account?</summary>
+            <div class="faq-content">
+              <p>No. Super Deluxe Saloon is designed as a simple browser-based experience and does not require visitors to create an account.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- Section 9: Some Memories Never Go Out of Style -->
+      <section class="saloon-section closing-section" id="closing">
+        <h2 class="section-heading">Some Memories Never Go Out of Style</h2>
+        <p>A haircut. An old mirror. The sound of clippers. A familiar Bollywood song playing in the background.</p>
+        <p>Some of the simplest places can leave the strongest memories.</p>
+        <p class="closing-welcome">Welcome back to Super Deluxe Saloon.</p>
+        <div class="closing-cta-wrapper">
+          <a href="#saloonHero" class="saloon-cta-btn">Press Play &amp; Step Inside</a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Section 10: Visible Semantic Footer -->
+    <footer class="saloon-footer">
+      <div class="saloon-footer-inner">
+        <p class="saloon-footer-title">Super Deluxe Saloon</p>
+        <p class="saloon-footer-text">&copy; 2026 Super Deluxe Saloon. An independent retro music experience created by Rahul Tak. Celebrating 90s &amp; 2000s Bollywood nostalgia.</p>
+      </div>
     </footer>
 
   </div>
